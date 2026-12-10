@@ -64,23 +64,27 @@
   footer { text-align:center; padding:20px; font-size:12px; color:var(--text3); border-top:0.5px solid var(--border); margin-top:40px; }
   footer a { color:inherit; }
 </style>
+<link rel="icon" href="../assets/logo-symbol.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/brand.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="../index.html">
-      <i class="ti ti-brain" aria-hidden="true"></i>
-      LatamGPT
-      <span class="logo-pill">Engineering Hub</span>
+    <a class="brand" href="../index.html" aria-label="LatamGPT Engineering Hub, inicio">
+      <img src="../assets/logo-symbol.svg" alt="" width="22" height="28">
+      <span class="brand-word">LATAMGPT</span>
+      <span class="brand-sub">Engineering Hub</span>
     </a>
-    <div class="header-spacer"></div>
-    <a class="nav-link" href="../latamgpt-roadmap.html">
-      <i class="ti ti-map-2" aria-hidden="true"></i> Roadmap
-    </a>
-    <a class="nav-link" href="../index.html">
-      <i class="ti ti-layout-grid" aria-hidden="true"></i> Guías
-    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../latamgpt-roadmap.html#ruta">Ruta</a>
+      <a href="../latamgpt-roadmap.html#completo">Roadmap</a>
+      <a href="../latamgpt-roadmap.html#referentes">Referentes</a>
+      <a href="../index.html#guias" aria-current="page">Guías</a>
+    </nav>
   </div>
 </header>
 
@@ -883,8 +887,12 @@ print(f"n = {len(filas)} preguntas held-out")</code></pre>
   </div>
 </main>
 
-<footer>
-  Construido para CENIA · LatamGPT · <a href="../index.html">Engineering Hub</a>
+<footer class="site-footer">
+  <div class="franja" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <span>LatamGPT · CENIA</span>
+    <span class="footer-links"><a href="../index.html">Hub</a><a href="../index.html#guias">Todas las guías</a></span>
+  </div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
