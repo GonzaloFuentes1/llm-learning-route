@@ -1,0 +1,207 @@
+/* LatamGPT 2.0 — sistema visual compartido (guía de estilo v2.0).
+   Paleta: crema de fondo, azul profundo para texto, magenta como acento de marca,
+   turquesa y acentos culturales para datos e íconos. Titulares en Sora, cuerpo en Public Sans. */
+
+:root {
+  /* Colores de la guía */
+  --magenta:   #CC1E63;
+  --azul:      #1E3A5F;
+  --turquesa:  #278D92;
+  --crema:     #F4E8D8;
+  --terracota: #C0603A;
+  --ocre:      #E0A458;
+  --verde:     #5E7C6B;
+  --cafe:      #7A5C46;
+
+  /* Roles (modo claro) */
+  --page:      #F4E8D8;
+  --surface:   #FBF6EE;
+  --surface2:  #EFE2CF;
+  --ink:       #1E3A5F;
+  --ink2:      #46566B;
+  --ink3:      #6E6152;
+  --line:      rgba(30, 58, 95, 0.14);
+  --line2:     rgba(30, 58, 95, 0.28);
+  --brand-ink: #B0185A;   /* magenta para texto chico (contraste AA) */
+  --link:      #1C6B70;   /* turquesa para texto */
+  --solid:     #1E3A5F;   /* botones y filtros activos */
+  --on-solid:  #F4E8D8;
+
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", Consolas, "Fira Code", monospace;
+  --radius: 14px;
+  --radius-sm: 8px;
+
+  /* Alias para las guías (usan estas variables en su CSS propio) */
+  --bg:      var(--surface);
+  --bg2:     var(--page);
+  --bg3:     var(--surface2);
+  --text:    var(--ink);
+  --text2:   var(--ink2);
+  --text3:   var(--ink3);
+  --border:  var(--line);
+  --border2: var(--line2);
+  --accent:  var(--turquesa);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page:      #12253D;
+    --surface:   #1B3352;
+    --surface2:  #234066;
+    --ink:       #F4E8D8;
+    --ink2:      #CDBFAC;
+    --ink3:      #A89C8C;
+    --line:      rgba(244, 232, 216, 0.12);
+    --line2:     rgba(244, 232, 216, 0.24);
+    --brand-ink: #EE6A9C;
+    --link:      #6CC7CB;
+    --solid:     #F4E8D8;
+    --on-solid:  #12253D;
+    --accent:    #6CC7CB;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display { font-family: var(--font-display); letter-spacing: -0.01em; }
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--turquesa); outline-offset: 2px; }
+
+/* ── Encabezado ── */
+.site-header {
+  background: color-mix(in srgb, var(--page) 88%, transparent);
+  backdrop-filter: saturate(1.2) blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: flex; align-items: center; gap: 14px; height: 60px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink); flex-shrink: 0;
+}
+.brand img { width: 22px; height: 28px; display: block; }
+.brand-word { font-family: var(--font-display); font-weight: 800; font-size: 17px; letter-spacing: 0.01em; }
+.brand-sub {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--link); padding-left: 10px; border-left: 1px solid var(--line2);
+}
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  font-size: 14px; font-weight: 500; color: var(--ink2); text-decoration: none;
+  padding: 6px 12px; border-radius: 99px; white-space: nowrap;
+}
+.nav a:hover { color: var(--ink); background: var(--surface2); }
+.nav a[aria-current="page"] { color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line2); }
+
+/* ── Motivos ── */
+.rombos { display: inline-flex; gap: 4px; }
+.rombos i { width: 9px; height: 9px; transform: rotate(45deg); display: block; border-radius: 1px; }
+.rombos i:nth-child(1) { background: var(--terracota); }
+.rombos i:nth-child(2) { background: var(--turquesa); }
+.rombos i:nth-child(3) { background: var(--magenta); }
+.rombos i:nth-child(4) { background: var(--ocre); }
+.franja {
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--magenta) 0 23%, var(--terracota) 23% 41%, var(--ocre) 41% 57%,
+    var(--turquesa) 57% 79%, var(--azul) 79% 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .franja { background: linear-gradient(90deg,
+    var(--magenta) 0 23%, var(--terracota) 23% 41%, var(--ocre) 41% 57%,
+    var(--turquesa) 57% 79%, var(--crema) 79% 100%); }
+}
+.kicker {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--brand-ink);
+}
+
+/* ── Botones ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 15px/1 var(--font-body); text-decoration: none;
+  padding: 12px 20px; border-radius: 99px; border: 1px solid transparent; cursor: pointer;
+}
+.btn-primary { background: var(--brand-ink); color: #FBF6EE; }
+.btn-primary:hover { background: #9A1450; }
+@media (prefers-color-scheme: dark) {
+  .btn-primary { background: #EE6A9C; color: #12253D; }
+  .btn-primary:hover { background: #F48AB2; }
+}
+.btn-ghost { color: var(--ink); border-color: var(--line2); background: transparent; }
+.btn-ghost:hover { background: var(--surface); }
+
+/* ── Chips de filtro ── */
+.chip {
+  font: 500 13px/1 var(--font-body);
+  padding: 7px 13px; border-radius: 99px;
+  border: 1px solid var(--line2); background: transparent; color: var(--ink2); cursor: pointer;
+}
+.chip:hover { color: var(--ink); background: var(--surface); }
+.chip.active { background: var(--solid); color: var(--on-solid); border-color: transparent; }
+
+/* ── Badges de nivel (acentos culturales) ── */
+.lv { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+.lv-basic    { background: #E3EBE5; color: #3F5A4B; }
+.lv-core     { background: #DCEEEE; color: #1C6B70; }
+.lv-advanced { background: #DFE5EE; color: #1E3A5F; }
+.lv-sota     { background: #F7DDE7; color: #9A1450; }
+.lv-latam    { background: #F4E0D6; color: #93421F; }
+.lv-sat      { background: #ECE3DA; color: #5E4635; }
+@media (prefers-color-scheme: dark) {
+  .lv-basic    { background: rgba(94,124,107,.35); color: #CFE3D6; }
+  .lv-core     { background: rgba(39,141,146,.30); color: #A9E2E4; }
+  .lv-advanced { background: rgba(244,232,216,.14); color: #F4E8D8; }
+  .lv-sota     { background: rgba(204,30,99,.30); color: #F8C3D7; }
+  .lv-latam    { background: rgba(192,96,58,.32); color: #F5CDB9; }
+  .lv-sat      { background: rgba(122,92,70,.40); color: #E6D3C3; }
+}
+
+/* ── Pie ── */
+.site-footer { margin-top: 64px; padding: 0; border-top: 0; text-align: left; font-size: inherit; }
+.footer-inner {
+  max-width: 1120px; margin: 0 auto; padding: 22px 24px 28px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+  font-size: 13px; color: var(--ink3);
+}
+.footer-inner a { color: var(--ink2); text-decoration: none; }
+.footer-inner a:hover { color: var(--ink); text-decoration: underline; }
+.footer-links { display: flex; gap: 16px; margin-left: auto; }
+
+@media (max-width: 640px) {
+  .site-header { padding: 0 12px; }
+  .header-inner { gap: 6px; }
+  .brand-sub { display: none; }
+  .brand-word { font-size: 15px; }
+  .nav { gap: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav a { padding: 6px 8px; font-size: 13px; }
+  .footer-links { margin-left: 0; }
+}
+
+/* ── Guías prácticas: ajustes sobre su CSS propio ── */
+.guide-title, .section-title, .sub-title { font-family: var(--font-display); color: var(--ink); }
+.guide-title { font-weight: 800; font-size: 30px; line-height: 1.2; }
+.breadcrumb { color: var(--brand-ink); font-weight: 600; letter-spacing: 0.04em; }
+.section-title i, .sub-title i { color: var(--accent); }
+.tip { background: rgba(39, 141, 146, 0.09); border-left-color: var(--turquesa); }
+.warn, .warning { background: rgba(224, 164, 88, 0.16); border-left-color: var(--ocre); }
+.copy-btn:hover { background: var(--solid); color: var(--on-solid); }
+.copy-btn.copied { background: var(--verde); color: #FBF6EE; }
+.source-link.paper { color: var(--link); }
+.code-block pre code { font-family: var(--font-mono); }
+@media (prefers-color-scheme: dark) {
+  .tip { background: rgba(108, 199, 203, 0.10); }
+  .warn, .warning { background: rgba(224, 164, 88, 0.12); }
+  .source-link.paper { color: var(--link); }
+}
