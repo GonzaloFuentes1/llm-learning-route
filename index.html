@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Portal de ingeniería de LLMs con foco en español y portugués: ruta de aprendizaje de fundamentos a SOTA 2026 y guías prácticas con código, del equipo LatamGPT (CENIA).">
+<meta name="theme-color" content="#F4E8D8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12253D" media="(prefers-color-scheme: dark)">
 <title>LatamGPT — Engineering Hub</title>
 <meta property="og:title" content="LatamGPT — Engineering Hub">
 <meta property="og:description" content="Portal de ingeniería de LLMs con foco en español y portugués: ruta de aprendizaje de fundamentos a SOTA 2026 y guías prácticas con código, del equipo LatamGPT (CENIA).">
@@ -12,376 +14,122 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="LatamGPT — Engineering Hub">
 <meta name="twitter:description" content="Portal de ingeniería de LLMs con foco en español y portugués: ruta de aprendizaje de fundamentos a SOTA 2026 y guías prácticas con código, del equipo LatamGPT (CENIA).">
+<link rel="icon" href="assets/logo-symbol.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.30.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="assets/brand.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
+  body { line-height: 1.55; min-height: 100vh; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  section[id] { scroll-margin-top: 76px; }
 
-  :root {
-    --bg:       #ffffff;
-    --bg2:      #f7f6f2;
-    --bg3:      #f1f0eb;
-    --text:     #1a1a18;
-    --text2:    #5f5e5a;
-    --text3:    #888780;
-    --border:   rgba(0,0,0,0.10);
-    --border2:  rgba(0,0,0,0.18);
-    --radius:   10px;
-    --radius-sm:6px;
-    --accent:   #3C3489;
-  }
-
+  /* Portada */
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 48px 0 40px; }
+  .hero h1 { font-size: clamp(34px, 5vw, 52px); font-weight: 800; line-height: 1.08; margin: 14px 0 18px; color: var(--ink); }
+  .hero h1 span { color: var(--link); }
+  .hero-lead { font-size: 18px; color: var(--ink2); max-width: 500px; margin: 16px 0 26px; }
+  .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 32px; }
+  .hero-stats b { display: block; font: 800 28px/1.1 var(--font-display); color: var(--ink); }
+  .hero-stats span { font-size: 13px; color: var(--ink3); }
+  .hero-art { border-radius: 24px; overflow: hidden; aspect-ratio: 562 / 555; }
+  .hero-art img { width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: multiply; }
   @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:    #1c1c1a;
-      --bg2:   #242422;
-      --bg3:   #2c2c2a;
-      --text:  #e8e6df;
-      --text2: #9c9a92;
-      --text3: #6a6860;
-      --border:rgba(255,255,255,0.09);
-      --border2:rgba(255,255,255,0.16);
-      --accent:#AFA9EC;
-    }
+    .hero-art { background: var(--crema); }
+    .hero-art img { mix-blend-mode: normal; }
   }
 
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg2);
-    color: var(--text);
-    line-height: 1.6;
-    min-height: 100vh;
-  }
+  /* Bloques */
+  .block { padding: 36px 0 8px; }
+  .block-head { display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .block-head h2 { font-size: 26px; font-weight: 700; color: var(--ink); }
+  .block-head p { color: var(--ink2); font-size: 15px; }
+  .block-head a { margin-left: auto; font-weight: 600; font-size: 14px; text-decoration: none; }
 
-  .site-header {
-    background: var(--bg);
-    border-bottom: 0.5px solid var(--border);
-    padding: 0 24px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+  /* Ruta en 7 etapas */
+  .stages { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; counter-reset: st; }
+  .stages a {
+    display: flex; flex-direction: column; gap: 10px; height: 100%;
+    padding: 14px 14px 16px; border-radius: var(--radius); text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+    font-weight: 600; font-size: 14px; line-height: 1.3;
   }
-  .header-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    height: 56px;
+  .stages a:hover { border-color: var(--line2); }
+  .stages a::before {
+    counter-increment: st; content: counter(st);
+    font: 800 13px/26px var(--font-display); width: 26px; height: 26px; border-radius: 8px; text-align: center;
+    background: var(--solid); color: var(--on-solid);
   }
-  .logo {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .logo-pill {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 7px;
-    border-radius: 99px;
-    background: #EEEDFE;
-    color: #3C3489;
-    letter-spacing: 0.02em;
-  }
-  @media (prefers-color-scheme: dark) {
-    .logo-pill { background: #3C3489; color: #CECBF6; }
-  }
-  .header-spacer { flex: 1; }
-  .header-link {
-    font-size: 13px;
-    color: var(--text2);
-    text-decoration: none;
-    padding: 4px 10px;
-    border-radius: var(--radius-sm);
-    border: 0.5px solid var(--border2);
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .header-link:hover { background: var(--bg3); color: var(--text); }
+  .stages li:first-child a::before { background: var(--brand-ink); color: #FBF6EE; }
 
-  .page { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+  /* Referentes */
+  .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ref {
+    display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .ref:hover { border-color: var(--line2); }
+  .ref-title { font: 700 17px/1.3 var(--font-display); color: var(--ink); }
+  .ref-title::after { content: " →"; color: var(--link); }
+  .ref-desc { font-size: 14px; color: var(--ink2); }
 
-  .hero {
-    background: var(--bg);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px 36px;
-    margin-bottom: 32px;
-    display: flex;
-    align-items: flex-start;
-    gap: 32px;
-    flex-wrap: wrap;
-  }
-  .hero-text { flex: 1; min-width: 280px; }
-  .hero-eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-  .hero-title {
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    line-height: 1.3;
-  }
-  .hero-desc {
-    font-size: 14px;
-    color: var(--text2);
-    max-width: 560px;
-    line-height: 1.7;
-  }
-  .hero-stats {
-    display: flex;
-    gap: 28px;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-    align-items: center;
-  }
-  .hstat { text-align: center; }
-  .hstat-n { font-size: 26px; font-weight: 700; color: var(--accent); }
-  .hstat-l { font-size: 11px; color: var(--text3); margin-top: 2px; }
-
-  .section-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin-bottom: 12px;
-    padding: 0 2px;
-  }
-
-  .grid { display: grid; gap: 10px; margin-bottom: 28px; }
-  .grid-1 { grid-template-columns: 1fr; }
-  .grid-2 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-
-  .card {
-    background: var(--bg);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    text-decoration: none;
-    color: inherit;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .card:hover { border-color: var(--border2); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-
-  .card-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  .card-content { flex: 1; min-width: 0; }
-  .card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .card-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
-  .card-badge {
-    font-size: 10px;
-    font-weight: 500;
-    padding: 1px 6px;
-    border-radius: 4px;
-    white-space: nowrap;
-  }
-  .card-new {
-    font-size: 10px;
-    font-weight: 600;
-    padding: 1px 6px;
-    border-radius: 4px;
-    background: #FCEBEB;
-    color: #A32D2D;
-    letter-spacing: 0.02em;
-  }
-  @media (prefers-color-scheme: dark) { .card-new { background: #501313; color: #F7C1C1; } }
-  .card-arrow {
-    font-size: 14px;
-    color: var(--text3);
-    flex-shrink: 0;
-    margin-top: 2px;
-  }
-
-  /* Card color themes */
-  .c-roadmap .card-icon { background: #EEEDFE; color: #3C3489; }
-  .c-infra   .card-icon { background: #E1F5EE; color: #085041; }
-  .c-datos   .card-icon { background: #E1F5EE; color: #085041; }
-  .c-train   .card-icon { background: #E6F1FB; color: #0C447C; }
-  .c-deploy  .card-icon { background: #FAEEDA; color: #633806; }
-  .c-debug   .card-icon { background: #FAECE7; color: #712B13; }
-  .c-curso   .card-icon { background: #FFF3CD; color: #7B4F00; }
-  .c-post    .card-icon { background: #F3EEFE; color: #5B21B6; }
-  .c-safety  .card-icon { background: #FCEBEB; color: #791F1F; }
-  .c-eval    .card-icon { background: #FBEAF0; color: #72243E; }
-  .c-apps    .card-icon { background: #E8EEFC; color: #1E3A8A; }
-  .c-interp  .card-icon { background: #FBEDE7; color: #7A2A0F; }
-
-  .badge-roadmap  { background: #EEEDFE; color: #3C3489; }
-  .badge-infra    { background: #E1F5EE; color: #085041; }
-  .badge-datos    { background: #E1F5EE; color: #085041; }
-  .badge-train    { background: #E6F1FB; color: #0C447C; }
-  .badge-deploy   { background: #FAEEDA; color: #633806; }
-  .badge-debug    { background: #FAECE7; color: #712B13; }
-  .badge-curso    { background: #FFF3CD; color: #7B4F00; }
-  .badge-post     { background: #F3EEFE; color: #5B21B6; }
-  .badge-safety   { background: #FCEBEB; color: #791F1F; }
-  .badge-eval     { background: #FBEAF0; color: #72243E; }
-  .badge-apps     { background: #E8EEFC; color: #1E3A8A; }
-  .badge-interp   { background: #FBEDE7; color: #7A2A0F; }
-
-  @media (prefers-color-scheme: dark) {
-    .c-roadmap .card-icon { background: #26215C; color: #AFA9EC; }
-    .c-infra   .card-icon { background: #04342C; color: #9FE1CB; }
-    .c-datos   .card-icon { background: #04342C; color: #9FE1CB; }
-    .c-train   .card-icon { background: #042C53; color: #B5D4F4; }
-    .c-deploy  .card-icon { background: #412402; color: #FAC775; }
-    .c-debug   .card-icon { background: #4A1B0C; color: #F5C4B3; }
-    .c-curso   .card-icon { background: #412402; color: #FAC775; }
-    .c-post    .card-icon { background: #2D1B69; color: #C4B5FD; }
-    .c-safety  .card-icon { background: #501313; color: #F7C1C1; }
-    .c-eval    .card-icon { background: #4B1528; color: #F4C0D1; }
-    .c-apps    .card-icon { background: #14265C; color: #C9D5F8; }
-    .c-interp  .card-icon { background: #4A1806; color: #F7C4B3; }
-    .badge-roadmap  { background: #26215C; color: #AFA9EC; }
-    .badge-infra    { background: #04342C; color: #9FE1CB; }
-    .badge-datos    { background: #04342C; color: #9FE1CB; }
-    .badge-train    { background: #042C53; color: #B5D4F4; }
-    .badge-deploy   { background: #412402; color: #FAC775; }
-    .badge-debug    { background: #4A1B0C; color: #F5C4B3; }
-    .badge-curso    { background: #412402; color: #FAC775; }
-    .badge-post     { background: #2D1B69; color: #C4B5FD; }
-    .badge-safety   { background: #501313; color: #F7C1C1; }
-    .badge-eval     { background: #4B1528; color: #F4C0D1; }
-    .badge-apps     { background: #14265C; color: #C9D5F8; }
-    .badge-interp   { background: #4A1806; color: #F7C4B3; }
-  }
-
-  /* Roadmap card (big) */
-  .card-roadmap { padding: 22px 26px; }
-  .card-roadmap .card-icon {
-    width: 46px;
-    height: 46px;
-    font-size: 22px;
-    border-radius: 10px;
-  }
-  .card-roadmap .card-title { font-size: 16px; }
-  .card-roadmap .card-desc { font-size: 13px; }
-
-  /* Buscador y filtros de guías */
+  /* Guías */
   .toolbar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 22px;
-    position: sticky;
-    top: 56px;
-    z-index: 50;
-    background: var(--bg2);
-    padding: 10px 0;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    position: sticky; top: 60px; z-index: 50; padding: 12px 0; margin-bottom: 6px;
+    background: var(--page);
   }
-  .search-wrap { position: relative; flex: 1; min-width: 220px; max-width: 380px; }
-  .search-wrap i {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 15px;
-    color: var(--text3);
-    pointer-events: none;
-  }
+  .search { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
+  .search i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--ink3); pointer-events: none; }
   #guide-search {
-    width: 100%;
-    background: var(--bg);
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius-sm);
-    padding: 8px 12px 8px 32px;
-    font-size: 13px;
-    color: var(--text);
-    outline: none;
-    font-family: inherit;
+    width: 100%; font: 15px var(--font-body); color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line2); border-radius: 99px;
+    padding: 9px 14px 9px 36px; outline: none;
   }
-  #guide-search:focus { border-color: var(--accent); }
-  #guide-search::placeholder { color: var(--text3); }
-  .filter-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-  .filter-btn {
-    font-size: 12px;
-    padding: 4px 11px;
-    border-radius: 99px;
-    border: 0.5px solid var(--border2);
-    background: transparent;
-    color: var(--text2);
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.15s;
-  }
-  .filter-btn:hover { background: var(--bg3); color: var(--text); }
-  .filter-btn.active { background: var(--accent); color: #fff; border-color: transparent; }
-  @media (prefers-color-scheme: dark) { .filter-btn.active { color: #1c1c1a; } }
-  .result-count { font-size: 12px; color: var(--text3); margin-left: auto; }
-  .no-results {
-    text-align: center;
-    padding: 40px 20px;
-    color: var(--text3);
-    font-size: 14px;
-  }
-  .no-results i { font-size: 32px; display: block; margin-bottom: 8px; }
+  #guide-search:focus { border-color: var(--turquesa); }
+  #guide-search::placeholder { color: var(--ink3); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .result-count { font-size: 13px; color: var(--ink3); margin-left: auto; }
 
-  footer {
-    text-align: center;
-    padding: 28px 20px 24px;
-    font-size: 12px;
-    color: var(--text3);
-    border-top: 0.5px solid var(--border);
-    margin-top: 40px;
+  .area { --area: var(--area-c); margin-top: 22px; scroll-margin-top: 140px; }
+  @media (prefers-color-scheme: dark) { .area { --area: color-mix(in srgb, var(--area-c) 55%, #F4E8D8); } }
+  .area-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .area-title::before { content: ""; width: 10px; height: 10px; transform: rotate(45deg); background: var(--area); border-radius: 1px; }
+  .area-n { font: 600 12px var(--font-body); color: var(--ink3); }
+  .guide-grid, .courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 8px; }
+  .guide, .course {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border-radius: var(--radius-sm); text-decoration: none; color: inherit;
   }
-  .footer-made {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-    font-size: 13px;
-    color: var(--text2);
+  .guide { background: var(--surface); border: 1px solid var(--line); }
+  .guide:hover { border-color: var(--area); }
+  .guide > i { font-size: 20px; color: var(--area); flex-shrink: 0; }
+  .guide-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .guide-title { font-weight: 600; font-size: 15px; color: var(--ink); }
+  .guide-desc { font-size: 13px; color: var(--ink2); }
+  .guide .lv, .course .lv { align-self: flex-start; }
+  .no-results { text-align: center; padding: 40px 20px; color: var(--ink3); }
+  .course { border: 1px dashed var(--line2); }
+  .course:hover { background: var(--surface); }
+  .course > i { color: var(--ink3); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 28px; }
+    .hero-art { max-width: 340px; order: -1; }
+    .stages { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
   }
-  .social-links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .social-link {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text2);
-    text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 99px;
-    border: 0.5px solid var(--border2);
-    background: var(--bg);
-    transition: all 0.15s;
-  }
-  .social-link i, .social-link .emoji { font-size: 14px; }
-  .social-link:hover {
-    background: var(--accent);
-    color: #fff;
-    border-color: transparent;
-    transform: translateY(-1px);
-  }
-  @media (prefers-color-scheme: dark) {
-    .social-link:hover { color: #1c1c1a; }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .hero-lead { font-size: 16px; }
+    .hero-stats { gap: 20px; }
+    .hero-art { max-width: 220px; }
+    .guide-grid, .courses, .refs { grid-template-columns: 1fr; }
+    .result-count { display: none; }
+    .block-head a { margin-left: 0; }
   }
 </style>
 </head>
@@ -389,622 +137,455 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="index.html">
-      <i class="ti ti-brain" aria-hidden="true"></i>
-      LatamGPT
-      <span class="logo-pill">Engineering Hub</span>
+    <a class="brand" href="index.html" aria-label="LatamGPT Engineering Hub, inicio">
+      <img src="assets/logo-symbol.svg" alt="" width="22" height="28">
+      <span class="brand-word">LATAMGPT</span>
+      <span class="brand-sub">Engineering Hub</span>
     </a>
-    <div class="header-spacer"></div>
-    <a class="header-link" href="latamgpt-roadmap.html#ruta">
-      <i class="ti ti-route" aria-hidden="true"></i>
-      Ruta
-    </a>
-    <a class="header-link" href="latamgpt-roadmap.html#completo">
-      <i class="ti ti-map-2" aria-hidden="true"></i>
-      Roadmap
-    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="latamgpt-roadmap.html#ruta">Ruta</a>
+      <a href="latamgpt-roadmap.html#completo">Roadmap</a>
+      <a href="#guias">Guías</a>
+      <a href="latamgpt-roadmap.html#referentes">Referentes</a>
+    </nav>
   </div>
 </header>
 
-<main class="page">
+<main class="wrap">
 
-  <div class="hero">
-    <div class="hero-text">
-      <div class="hero-eyebrow">CENIA · LatamGPT</div>
-      <h1 class="hero-title">Portal de ingeniería<br>de modelos de lenguaje</h1>
-      <p class="hero-desc">
-        Una ruta de aprendizaje de fundamentos a SOTA 2026 y guías prácticas con código
-        para quienes construyen LLMs: datos, pretraining, post-training, evaluación,
-        seguridad, inferencia y aplicaciones. Nació en el proyecto LatamGPT, así que los
-        ejemplos ponen foco en español y portugués, pero sirve para cualquier modelo.
-      </p>
+  <section class="hero">
+    <div>
+      <div class="kicker">CENIA · LatamGPT</div>
+      <h1>Aprende a construir LLMs, <span>de fundamentos a SOTA 2026</span></h1>
+      <span class="rombos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <p class="hero-lead">Una ruta de aprendizaje y guías con código, con foco en español y portugués.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="latamgpt-roadmap.html#ruta">Empezar la ruta <i class="ti ti-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost" href="#guias">Ver guías</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-stat="areas">12</b><span>áreas</span></div>
+        <div><b data-stat="temas">302</b><span>temas</span></div>
+        <div><b data-stat="papers">900+</b><span>papers</span></div>
+        <div><b data-stat="guias">44</b><span>guías</span></div>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div class="hstat"><div class="hstat-n" data-stat="areas">13</div><div class="hstat-l">áreas temáticas</div></div>
-      <div class="hstat"><div class="hstat-n" data-stat="temas">280</div><div class="hstat-l">temas en roadmap</div></div>
-      <div class="hstat"><div class="hstat-n" data-stat="guias">44</div><div class="hstat-l">guías con código</div></div>
+    <div class="hero-art">
+      <img src="assets/armadillo.jpg" width="562" height="555" alt="Armadillo de LatamGPT con caparazón de banderas latinoamericanas y estela de circuito">
     </div>
-  </div>
+  </section>
 
-  <!-- Ruta de Aprendizaje -->
-  <div class="section-label">Ruta de aprendizaje</div>
-  <div class="grid grid-2" style="margin-bottom: 28px;">
-    <a class="card card-roadmap c-roadmap" href="latamgpt-roadmap.html#ruta">
-      <div class="card-icon"><i class="ti ti-route" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">
-          Ruta recomendada
-          <span class="card-badge badge-roadmap">Empieza aquí</span>
-        </div>
-        <div class="card-desc">
-          El pipeline completo de un LLM en 7 etapas: fundamentos, Transformer, datos, pretraining,
-          post-training, evaluación y seguridad, y deployment. Lo mínimo de cada etapa, con una guía para practicarlo.
-        </div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card card-roadmap c-roadmap" href="latamgpt-roadmap.html#completo">
-      <div class="card-icon"><i class="ti ti-map-2" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">
-          Roadmap completo
-          <span class="card-badge badge-roadmap" data-stat="roadmap-badge">280 temas · 400+ papers</span>
-        </div>
-        <div class="card-desc">
-          De fundamentos a SOTA 2026 en 13 áreas, entre ellas modelos, datos, arquitecturas, post-training,
-          seguridad, inferencia, agentes, multimodal e interpretabilidad. Con búsqueda y filtros por nivel.
-        </div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-
-  <!-- Buscador de guías -->
-  <div class="toolbar" role="search">
-    <div class="search-wrap">
-      <i class="ti ti-search" aria-hidden="true"></i>
-      <input type="search" id="guide-search" placeholder="Buscar guía: vLLM, HarmBench, JQL, LoRA…" autocomplete="off" aria-label="Buscar guías">
+  <section class="block" id="ruta">
+    <div class="block-head">
+      <h2>La ruta en 7 etapas</h2>
+      <p>Lo mínimo de cada etapa, con una guía para practicar.</p>
+      <a href="latamgpt-roadmap.html#completo">Roadmap completo →</a>
     </div>
-    <div class="filter-btns" id="level-filters" aria-label="Filtrar por nivel">
-      <button class="filter-btn active" data-level="all">Todas</button>
-      <button class="filter-btn" data-level="basic">Básico</button>
-      <button class="filter-btn" data-level="core">Core</button>
-      <button class="filter-btn" data-level="advanced">Avanzado</button>
+    <ol class="stages">
+      <li><a href="latamgpt-roadmap.html#etapa-1">Fundamentos</a></li>
+      <li><a href="latamgpt-roadmap.html#etapa-2">Transformer</a></li>
+      <li><a href="latamgpt-roadmap.html#etapa-3">Datos</a></li>
+      <li><a href="latamgpt-roadmap.html#etapa-4">Pretraining</a></li>
+      <li><a href="latamgpt-roadmap.html#etapa-5">Post-training</a></li>
+      <li><a href="latamgpt-roadmap.html#etapa-6">Evaluación y seguridad</a></li>
+      <li><a href="latamgpt-roadmap.html#etapa-7">Deployment</a></li>
+    </ol>
+  </section>
+
+  <section class="block" id="referentes">
+    <div class="block-head">
+      <h2>Referentes</h2>
+      <p>Qué publican los laboratorios y los proyectos regionales.</p>
     </div>
-    <span class="result-count" id="result-count" aria-live="polite"></span>
-  </div>
-
-  <div id="guides-root">
-
-  <!-- Infraestructura -->
-  <section class="hub-section">
-  <div class="section-label">Infraestructura &amp; MLOps</div>
-  <div class="grid grid-2">
-    <a class="card c-infra" href="guias/cluster.html" data-level="basic">
-      <div class="card-icon"><i class="ti ti-server" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Uso del Cluster HPC <span class="card-badge badge-infra">Básico</span></div>
-        <div class="card-desc">SSH, llaves públicas, VS Code Remote, rsync, htop, nvtop, nvidia-smi, tmux, SLURM y Git en el cluster.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-infra" href="guias/mlops.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-chart-line" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">MLOps: W&amp;B + SLURM <span class="card-badge badge-infra">Core</span></div>
-        <div class="card-desc">Experiment tracking con Weights &amp; Biases, logging de métricas y artefactos, scripts SLURM para entrenamiento y array jobs.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
+    <div class="refs">
+      <a class="ref" href="latamgpt-roadmap.html#referentes">
+        <span class="ref-title">Laboratorios</span>
+        <span class="ref-desc">OpenAI, Anthropic, Google DeepMind, Alibaba, Microsoft, AllenAI, Marin, Thinking Machines, Tencent y 18 más</span>
+      </a>
+      <a class="ref" href="latamgpt-roadmap.html#regionales">
+        <span class="ref-title">Proyectos regionales</span>
+        <span class="ref-desc">Latam-GPT, Sabiá, Salamandra, EuroLLM, Apertus, SEA-LION, Swallow, Jais y más</span>
+      </a>
+    </div>
   </section>
 
-  <!-- Datos -->
-  <section class="hub-section">
-  <div class="section-label">Datos</div>
-  <div class="grid grid-3">
-    <a class="card c-datos" href="guias/tokenizacion-cloud.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-binary" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Tokenización en Cloud <span class="card-badge badge-datos">Core</span></div>
-        <div class="card-desc">Pipeline Datatrove, tokenización paralela a escala de TB, verificar cobertura del vocabulario en es/pt.</div>
+  <section class="block" id="guias">
+    <div class="block-head">
+      <h2>Guías prácticas</h2>
+      <p>Código para copiar, con referencias verificadas.</p>
+    </div>
+
+    <div class="toolbar" role="search">
+      <div class="search">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="search" id="guide-search" placeholder="Buscar: vLLM, HarmBench, LoRA…" autocomplete="off" aria-label="Buscar guías">
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/filtrado.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-filter" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Filtrado de Calidad <span class="card-badge badge-datos">Core</span></div>
-        <div class="card-desc">Clasificadores fastText, filtro de perplejidad KenLM, reglas Gopher/C4 y pipeline completo con Datatrove.</div>
+      <div class="filters" id="level-filters" aria-label="Filtrar por nivel">
+        <button class="chip active" data-level="all">Todas</button>
+        <button class="chip" data-level="basic">Básico</button>
+        <button class="chip" data-level="core">Core</button>
+        <button class="chip" data-level="advanced">Avanzado</button>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/fineweb-edu.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Clasificador FineWeb-Edu <span class="card-badge badge-datos">Avanzado</span></div>
-        <div class="card-desc">Etiquetar calidad educativa con un LLM, entrenar un regresor XLM-R sobre esas etiquetas y correr inferencia masiva para filtrar corpus en es/pt.</div>
+      <span class="result-count" id="result-count" aria-live="polite"></span>
+    </div>
+
+    <div id="guides-root">
+
+    <section class="area" id="infra" style="--area-c: var(--cafe)">
+      <h3 class="area-title">Infraestructura y MLOps <span class="area-n">2</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/cluster.html" data-level="basic">
+          <i class="ti ti-server" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Uso del cluster HPC</span><span class="guide-desc">SSH, VS Code Remote, tmux y SLURM para trabajar en el cluster</span></span>
+          <span class="lv lv-basic">Básico</span>
+        </a>
+        <a class="guide" href="guias/mlops.html" data-level="core">
+          <i class="ti ti-chart-line" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">MLOps: W&amp;B + SLURM</span><span class="guide-desc">Tracking con W&amp;B y jobs de SLURM reproducibles</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/jql-filtrado-multilingue.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-language" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">JQL: filtrado multilingüe <span class="card-badge badge-datos">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Judging Quality across Languages: elegir LLM-jueces contra un gold set humano, destilarlos en cabezas livianas sobre embeddings multilingües y filtrar FineWeb2 es/pt por percentil.</div>
+    </section>
+
+    <section class="area" id="datos" style="--area-c: var(--verde)">
+      <h3 class="area-title">Datos <span class="area-n">9</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/tokenizacion-cloud.html" data-level="core">
+          <i class="ti ti-binary" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Tokenización en cloud</span><span class="guide-desc">Tokenizar corpus de TB en paralelo con Datatrove</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/filtrado.html" data-level="core">
+          <i class="ti ti-filter" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Filtrado de calidad</span><span class="guide-desc">fastText, KenLM y reglas Gopher/C4 en un pipeline</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/fineweb-edu.html" data-level="advanced">
+          <i class="ti ti-school" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Clasificador FineWeb-Edu</span><span class="guide-desc">Etiquetar calidad educativa con un LLM y destilarla</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/jql-filtrado-multilingue.html" data-level="advanced">
+          <i class="ti ti-language" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">JQL: filtrado multilingüe</span><span class="guide-desc">Filtrar FineWeb2 es/pt con LLM-jueces destilados</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/mid-training.html" data-level="advanced">
+          <i class="ti ti-flask" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Mid-training y annealing</span><span class="guide-desc">La fase final del pretraining: mezcla y decay del LR</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/anonimizacion.html" data-level="core">
+          <i class="ti ti-shield-lock" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Anonimización de PII</span><span class="guide-desc">Quitar RUT, CPF, emails y teléfonos con Presidio</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/packing.html" data-level="core">
+          <i class="ti ti-box" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Sequence packing</span><span class="guide-desc">Eliminar el padding empaquetando documentos</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/tokenizer-training.html" data-level="advanced">
+          <i class="ti ti-binary-tree" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Entrenar tokenizadores</span><span class="guide-desc">BPE desde cero y vocabulario extendido para es/pt</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/synthetic-pipeline.html" data-level="advanced">
+          <i class="ti ti-refresh-dot" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Pipeline sintético con reward model</span><span class="guide-desc">Generar, puntuar y filtrar datos sintéticos</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/mid-training.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-flask" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Mid-training y annealing <span class="card-badge badge-datos">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Diseñar la fase final del pretraining: mezcla de datos de alto valor, decay del learning rate y cómo medir lo que aporta, siguiendo las recetas abiertas de 2025-2026.</div>
+    </section>
+
+    <section class="area" id="pretrain" style="--area-c: var(--turquesa)">
+      <h3 class="area-title">Arquitectura y pretraining <span class="area-n">7</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/llm-desde-cero.html" data-level="core">
+          <i class="ti ti-stack-2" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Un LLM moderno desde cero</span><span class="guide-desc">El decoder de Llama 3 y Qwen3, entrenado en español</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/moe-desde-cero.html" data-level="advanced">
+          <i class="ti ti-hierarchy-3" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">MoE desde cero</span><span class="guide-desc">Router top-k, expertos compartidos y balanceo</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/scaling-laws.html" data-level="advanced">
+          <i class="ti ti-chart-dots" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Reproducir una scaling law</span><span class="guide-desc">Ajustar una ley tipo Chinchilla para es/pt</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/entrenamiento.html" data-level="core">
+          <i class="ti ti-brain" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Código de entrenamiento</span><span class="guide-desc">Loop con accelerate, DeepSpeed ZeRO y bf16</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/fsdp2-torchtitan.html" data-level="advanced">
+          <i class="ti ti-topology-ring" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">FSDP2 y torchtitan</span><span class="guide-desc">Entrenamiento distribuido y paralelismo 4D en SLURM</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/continual-pretraining.html" data-level="advanced">
+          <i class="ti ti-repeat" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Continual pretraining es/pt</span><span class="guide-desc">Adaptar un modelo base sin olvido catastrófico</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/debugging.html" data-level="core">
+          <i class="ti ti-bug" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Debugging de entrenamiento</span><span class="guide-desc">Loss spikes, NaN y OOM con torch.profiler</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/anonimizacion.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Anonimización de PII <span class="card-badge badge-datos">Core</span></div>
-        <div class="card-desc">Remoción de datos personales con Presidio y spaCy: nombres, emails, RUT/CPF, teléfonos e IPs en es/pt.</div>
+    </section>
+
+    <section class="area" id="post" style="--area-c: var(--terracota)">
+      <h3 class="area-title">Post-training y alineamiento <span class="area-n">9</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/lora-finetuning.html" data-level="core">
+          <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">LoRA y QLoRA</span><span class="guide-desc">Ajustar modelos abiertos con adaptadores de bajo rango</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/sft-dataset.html" data-level="advanced">
+          <i class="ti ti-database-plus" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Datasets SFT para Latam</span><span class="guide-desc">Datos de instrucción es/pt con Self-Instruct y Magpie</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/dpo-alignment.html" data-level="core">
+          <i class="ti ti-scale" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">DPO y variantes</span><span class="guide-desc">DPO, ORPO y KTO con TRL</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/reward-models.html" data-level="core">
+          <i class="ti ti-star" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Reward models</span><span class="guide-desc">Entrenar un RM Bradley-Terry y detectar reward hacking</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/grpo-rl.html" data-level="advanced">
+          <i class="ti ti-tournament" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">GRPO y RL para razonamiento</span><span class="guide-desc">RL con rewards verificables para matemáticas y código</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/destilacion-razonamiento.html" data-level="advanced">
+          <i class="ti ti-bulb" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Destilación de razonamiento</span><span class="guide-desc">SFT con trazas largas para razonar en es/pt</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/on-policy-distillation.html" data-level="advanced">
+          <i class="ti ti-arrows-exchange" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">On-policy distillation</span><span class="guide-desc">Señal densa por token sobre los rollouts del estudiante</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/rl-agentico.html" data-level="advanced">
+          <i class="ti ti-robot" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">RL agéntico con herramientas</span><span class="guide-desc">Tool calling con SFT y RL multi-turn</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/model-merging.html" data-level="core">
+          <i class="ti ti-git-merge" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Model merging con mergekit</span><span class="guide-desc">SLERP, TIES/DARE y chat vectors casi sin GPU</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/packing.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-box" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Sequence Packing <span class="card-badge badge-datos">Core</span></div>
-        <div class="card-desc">Eliminar padding (~30-50% de tokens desperdiciados): greedy bin-packing, máscaras por documento y padding-free con HuggingFace.</div>
+    </section>
+
+    <section class="area" id="seguridad" style="--area-c: var(--magenta)">
+      <h3 class="area-title">Seguridad y guardrails <span class="area-n">4</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/clasificador-toxicidad-harmbench.html" data-level="advanced">
+          <i class="ti ti-shield-check" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Clasificadores con HarmBench</span><span class="guide-desc">Un clasificador de toxicidad es/pt liviano</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/red-teaming-evaluacion-seguridad.html" data-level="advanced">
+          <i class="ti ti-sword" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Red teaming y evaluación de seguridad</span><span class="guide-desc">HarmBench, StrongREJECT y over-refusal contra vLLM</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/guardrails-produccion-vllm.html" data-level="core">
+          <i class="ti ti-shield-lock" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Guardrails en producción</span><span class="guide-desc">Un guard multilingüe antes y después del LLM</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/filtrado-toxicidad-pretraining.html" data-level="advanced">
+          <i class="ti ti-filter-off" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Toxicidad en datos de pretraining</span><span class="guide-desc">Cuánto filtrar del corpus web sin perder control</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/tokenizer-training.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-binary-tree" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Entrenamiento de Tokenizadores <span class="card-badge badge-datos">Avanzado</span></div>
-        <div class="card-desc">Entrenar BPE desde cero y extender el vocabulario de LLaMA 3 para español y portugués: fertility, embeddings para tokens nuevos y evaluación.</div>
+    </section>
+
+    <section class="area" id="eval" style="--area-c: var(--ocre)">
+      <h3 class="area-title">Evaluación <span class="area-n">4</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/evaluacion-latam.html" data-level="core">
+          <i class="ti ti-clipboard-check" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Evaluación para es/pt</span><span class="guide-desc">lm-eval-harness con MGSM, FLORES-200 e IFEval</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/evaluacion-estadistica.html" data-level="core">
+          <i class="ti ti-chart-histogram" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Evaluación estadística</span><span class="guide-desc">Error bars y tests pareados: ¿la mejora es real?</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/lighteval-multilingue.html" data-level="core">
+          <i class="ti ti-world" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">lighteval multilingüe</span><span class="guide-desc">Tareas nativas es/pt, cloze vs. opción múltiple</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/llm-judge-calibrado.html" data-level="advanced">
+          <i class="ti ti-gavel" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">LLM-as-a-judge calibrado</span><span class="guide-desc">Validar un juez contra etiquetas humanas</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-datos" href="guias/synthetic-pipeline.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-refresh-dot" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Pipeline Sintético con Reward Model <span class="card-badge badge-datos">Avanzado</span></div>
-        <div class="card-desc">Generar N respuestas, puntuar con un RM, filtrar por umbral, curriculum learning e iteración con el modelo mejorado. Detección de model collapse.</div>
+    </section>
+
+    <section class="area" id="inferencia" style="--area-c: var(--azul)">
+      <h3 class="area-title">Inferencia y deployment <span class="area-n">4</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/inferencia.html" data-level="basic">
+          <i class="ti ti-server-bolt" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">vLLM: primeros pasos</span><span class="guide-desc">Un servidor OpenAI-compatible con vllm serve</span></span>
+          <span class="lv lv-basic">Básico</span>
+        </a>
+        <a class="guide" href="guias/serving-produccion.html" data-level="core">
+          <i class="ti ti-building-factory-2" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Serving en producción</span><span class="guide-desc">Prefix caching y benchmarking con vLLM y SGLang</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/quantization.html" data-level="core">
+          <i class="ti ti-database-cog" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Cuantización para inferencia</span><span class="guide-desc">FP8, INT4 y NVFP4 con llm-compressor; GGUF</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/speculative-decoding.html" data-level="advanced">
+          <i class="ti ti-bolt" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Speculative decoding</span><span class="guide-desc">2-3× más rápido con EAGLE-3 y MTP en vLLM</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
       </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
+    </section>
+
+    <section class="area" id="apps" style="--area-c: var(--turquesa)">
+      <h3 class="area-title">Aplicaciones <span class="area-n">3</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/rag-espanol.html" data-level="core">
+          <i class="ti ti-database-search" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">RAG en español y portugués</span><span class="guide-desc">Búsqueda híbrida y reranking con datos de la región</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/agentes-mcp.html" data-level="advanced">
+          <i class="ti ti-plug-connected" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Agentes con MCP</span><span class="guide-desc">Tool parser, herramientas vía MCP y evaluación</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+        <a class="guide" href="guias/bert.html" data-level="core">
+          <i class="ti ti-topology-star-3" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Encoders para es/pt</span><span class="guide-desc">De BETO y BERTimbau a mmBERT: clasificación y NER</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="area" id="interp" style="--area-c: var(--verde)">
+      <h3 class="area-title">Interpretabilidad <span class="area-n">2</span></h3>
+      <div class="guide-grid">
+        <a class="guide" href="guias/interpretabilidad-practica.html" data-level="core">
+          <i class="ti ti-microscope" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">Interpretabilidad práctica</span><span class="guide-desc">Logit lens, activation patching y steering</span></span>
+          <span class="lv lv-core">Core</span>
+        </a>
+        <a class="guide" href="guias/idioma-latente-es-pt.html" data-level="advanced">
+          <i class="ti ti-language" aria-hidden="true"></i>
+          <span class="guide-body"><span class="guide-title">¿En qué idioma piensa el modelo?</span><span class="guide-desc">Idioma latente por capa y neuronas de idioma</span></span>
+          <span class="lv lv-advanced">Avanzado</span>
+        </a>
+      </div>
+    </section>
+    </div>
+
+    <div class="no-results" id="no-results" hidden>
+      No hay guías para esa búsqueda. Prueba en el <a href="latamgpt-roadmap.html#completo">roadmap completo</a>.
+    </div>
   </section>
 
-  <!-- Arquitectura y Pretraining -->
-  <section class="hub-section">
-  <div class="section-label">Arquitectura &amp; Pretraining</div>
-  <div class="grid grid-3">
-    <a class="card c-train" href="guias/llm-desde-cero.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-stack-2" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Un LLM moderno desde cero <span class="card-badge badge-train">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Implementar en PyTorch el decoder que comparten Llama 3, Qwen3 y OLMo (RMSNorm, RoPE, GQA, SwiGLU, QK-norm) y entrenar un modelo pequeño en español.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-train" href="guias/moe-desde-cero.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-hierarchy-3" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">MoE desde cero <span class="card-badge badge-train">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Router top-k, expertos fine-grained y compartidos, colapso de expertos y balanceo con y sin auxiliary loss: la arquitectura por defecto de los modelos abiertos de 2026.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-train" href="guias/scaling-laws.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-chart-dots" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Reproducir una scaling law <span class="card-badge badge-train">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Grilla de 5 tamaños con WSD y cooldowns ramificados, ajuste tipo Chinchilla (IsoFLOP y paramétrico con bootstrap) para español y portugués, y decisión de tamaño y tokens con ATLAS.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-train" href="guias/entrenamiento.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-brain" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Código de Entrenamiento <span class="card-badge badge-train">Core</span></div>
-        <div class="card-desc">Loop de pretraining con accelerate y DeepSpeed ZeRO, gradient accumulation, bf16, checkpointing y cómo interpretar la loss curve.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-train" href="guias/fsdp2-torchtitan.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-topology-ring" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">FSDP2 y torchtitan <span class="card-badge badge-train">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Entrenamiento distribuido PyTorch-nativo: fully_shard, checkpoints DCP, paralelismo 4D con torchtitan y lanzamiento multi-nodo en SLURM.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-train" href="guias/continual-pretraining.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-repeat" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Continual Pretraining es/pt <span class="card-badge badge-train">Avanzado</span></div>
-        <div class="card-desc">Adaptar un modelo base a español y portugués latinoamericano: mezcla de datos, prevención de catastrophic forgetting y evaluación intermedia.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-debug" href="guias/debugging.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-bug" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Debugging de Entrenamiento <span class="card-badge badge-debug">Core</span></div>
-        <div class="card-desc">Loss spikes, gradient norms, OOM, NaN en gradientes y memory profiling con torch.profiler.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
+  <section class="block" id="cursos">
+    <div class="block-head">
+      <h2>Cursos externos</h2>
+      <p>Para complementar la ruta.</p>
+    </div>
+    <div class="courses">
+      <a class="course" href="https://cs336.stanford.edu/" target="_blank" rel="noopener">
+        <span class="guide-body"><span class="guide-title">Stanford CS336</span><span class="guide-desc">Construir LLMs desde cero, con assignments</span></span>
+        <span class="lv lv-advanced">Avanzado</span>
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+      <a class="course" href="https://huggingface.co/learn/llm-course/en/chapter1/1" target="_blank" rel="noopener">
+        <span class="guide-body"><span class="guide-title">Hugging Face LLM Course</span><span class="guide-desc">El stack de Hugging Face de punta a punta</span></span>
+        <span class="lv lv-basic">Básico</span>
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+      <a class="course" href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook" target="_blank" rel="noopener">
+        <span class="guide-body"><span class="guide-title">The Smol Training Playbook</span><span class="guide-desc">Cómo se entrenó SmolLM3, decisión por decisión</span></span>
+        <span class="lv lv-core">Core</span>
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+      <a class="course" href="https://huggingface.co/spaces/nanotron/ultrascale-playbook" target="_blank" rel="noopener">
+        <span class="guide-body"><span class="guide-title">The Ultra-Scale Playbook</span><span class="guide-desc">Paralelismo y ZeRO medidos en clusters de GPUs</span></span>
+        <span class="lv lv-advanced">Avanzado</span>
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+      <a class="course" href="https://jax-ml.github.io/scaling-book/" target="_blank" rel="noopener">
+        <span class="guide-body"><span class="guide-title">How To Scale Your Model</span><span class="guide-desc">Rooflines, sharding y costo de Transformers</span></span>
+        <span class="lv lv-advanced">Avanzado</span>
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+      <a class="course" href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener">
+        <span class="guide-body"><span class="guide-title">LLMs from Scratch (Raschka)</span><span class="guide-desc">Un GPT paso a paso en PyTorch</span></span>
+        <span class="lv lv-basic">Básico</span>
+        <i class="ti ti-external-link" aria-hidden="true"></i>
+      </a>
+    </div>
   </section>
-
-  <!-- Post-training y Alineamiento -->
-  <section class="hub-section">
-  <div class="section-label">Post-training &amp; Alineamiento</div>
-  <div class="grid grid-3">
-    <a class="card c-post" href="guias/lora-finetuning.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">LoRA y QLoRA <span class="card-badge badge-post">Core</span></div>
-        <div class="card-desc">Adaptar modelos abiertos a español/portugués con adaptadores de bajo rango: rank, módulos target y diagnóstico de convergencia.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/sft-dataset.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-database-plus" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Datasets SFT para Latam <span class="card-badge badge-post">Avanzado</span></div>
-        <div class="card-desc">Datos de instrucción en español/portugués: Self-Instruct, Magpie, Evol-Instruct, filtrado por idioma y calidad, y publicación en HF Hub.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/dpo-alignment.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-scale" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Alineamiento con DPO y variantes <span class="card-badge badge-post">Core</span></div>
-        <div class="card-desc">DPO clásico, ORPO (sin reference model) y KTO (sin pares) con TRL: formato de datos y métricas de diagnóstico.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/reward-models.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-star" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Reward Models <span class="card-badge badge-post">Core</span></div>
-        <div class="card-desc">Entrenar un RM Bradley-Terry con TRL, best-of-N, delta filtering para DPO online y diagnóstico de reward hacking.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/grpo-rl.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-tournament" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">GRPO y RL para razonamiento <span class="card-badge badge-post">Avanzado</span></div>
-        <div class="card-desc">El algoritmo de DeepSeek-R1 con GRPOTrainer: rewards verificables para matemáticas y código, y diagnóstico de colapso de reward.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/destilacion-razonamiento.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Destilación de razonamiento <span class="card-badge badge-post">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">SFT con trazas largas (el cold start de R1-Distill, OpenThinker y s1): generar, filtrar y entrenar para que el modelo razone en español y portugués.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/on-policy-distillation.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-arrows-exchange" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">On-policy distillation <span class="card-badge badge-post">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Señal densa por token sobre los rollouts del propio estudiante: transferir capacidades con mucho menos cómputo que RL y recuperar el chat tras continual pretraining.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/rl-agentico.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-robot" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">RL agéntico con herramientas <span class="card-badge badge-post">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">SFT de tool calling y RL multi-turn: formato de herramientas, entornos que se puntúan solos y escalado a sandboxes.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-post" href="guias/model-merging.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-git-merge" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Model merging con mergekit <span class="card-badge badge-post">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Model soups, SLERP, TIES/DARE y chat vectors: combinar un continual pretraining en español con un modelo instruct casi sin GPU.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  <!-- Seguridad -->
-  <section class="hub-section">
-  <div class="section-label">Seguridad &amp; Guardrails</div>
-  <div class="grid grid-2">
-    <a class="card c-safety" href="guias/clasificador-toxicidad-harmbench.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Clasificadores de toxicidad con HarmBench <span class="card-badge badge-safety">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Behaviors de HarmBench adaptados a es/pt, etiquetado con el juez de HarmBench o un guard moderno, y destilación a un clasificador liviano para guardrails y filtrado de datos.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-safety" href="guias/red-teaming-evaluacion-seguridad.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-sword" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Red teaming y evaluación de seguridad <span class="card-badge badge-safety">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Pipeline HarmBench completo, StrongREJECT, over-refusal y ataques automatizados contra un endpoint vLLM, más sesgo social en español con SESGO.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-safety" href="guias/guardrails-produccion-vllm.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Guardrails en producción con vLLM <span class="card-badge badge-safety">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Defensa en profundidad: un guard multilingüe servido con vLLM antes y después del LLM, protección contra prompt injection y medición de latencia.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-safety" href="guias/filtrado-toxicidad-pretraining.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-filter-off" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Toxicidad en datos de pretraining <span class="card-badge badge-safety">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Clasificadores de toxicidad por idioma para corpus web es/pt, cuánto filtrar sin perder controlabilidad, y HarmFormer como referencia.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  <!-- Evaluación -->
-  <section class="hub-section">
-  <div class="section-label">Evaluación</div>
-  <div class="grid grid-2">
-    <a class="card c-eval" href="guias/evaluacion-latam.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-clipboard-check" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Evaluación para español/portugués <span class="card-badge badge-eval">Core</span></div>
-        <div class="card-desc">lm-eval-harness en la práctica: MGSM, FLORES-200, IFEval, tareas personalizadas, detección de contaminación y evaluación batch en SLURM.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-eval" href="guias/evaluacion-estadistica.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-chart-histogram" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Evaluación estadísticamente rigurosa <span class="card-badge badge-eval">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Error bars, tests pareados y poder estadístico con los logs por muestra de lm-eval, lighteval o Inspect: saber si una mejora de 1-3 puntos es real.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-eval" href="guias/lighteval-multilingue.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Evaluación multilingüe con lighteval <span class="card-badge badge-eval">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Tareas nativas en español y portugués, formulaciones cloze vs opción múltiple, tareas custom y PoETa v2 para portugués.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-eval" href="guias/llm-judge-calibrado.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-gavel" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">LLM-as-a-judge calibrado <span class="card-badge badge-eval">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Rúbricas, validación contra etiquetas humanas y corrección estadística del puntaje de un juez abierto servido en vLLM.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  <!-- Inferencia -->
-  <section class="hub-section">
-  <div class="section-label">Inferencia &amp; Deployment</div>
-  <div class="grid grid-2">
-    <a class="card c-deploy" href="guias/inferencia.html" data-level="basic">
-      <div class="card-icon"><i class="ti ti-server-bolt" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Serving con vLLM: primeros pasos <span class="card-badge badge-deploy">Básico</span></div>
-        <div class="card-desc">Instalar vLLM, levantar un servidor OpenAI-compatible con vllm serve, hacer requests y medir throughput.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-deploy" href="guias/serving-produccion.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-building-factory-2" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Serving en producción: vLLM V1 y SGLang <span class="card-badge badge-deploy">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Prefix caching, structured outputs, multi-LoRA, speculative decoding y benchmarking de TTFT/ITL con vllm bench y GuideLLM.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-deploy" href="guias/quantization.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-database-cog" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Cuantización para inferencia <span class="card-badge badge-deploy">Core</span></div>
-        <div class="card-desc">FP8, INT4 (W4A16) y NVFP4 con llm-compressor para vLLM, GGUF con llama.cpp, y cómo medir calidad vs velocidad en es/pt.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-deploy" href="guias/speculative-decoding.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-bolt" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Speculative Decoding <span class="card-badge badge-deploy">Avanzado</span></div>
-        <div class="card-desc">2-3× más rápido sin degradar calidad: draft model, EAGLE-3 y MTP en vLLM, y benchmarking de tokens/s.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  <!-- Aplicaciones -->
-  <section class="hub-section">
-  <div class="section-label">Aplicaciones: RAG, agentes y encoders</div>
-  <div class="grid grid-3">
-    <a class="card c-apps" href="guias/rag-espanol.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-database-search" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">RAG en español y portugués <span class="card-badge badge-apps">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Embeddings multilingües, búsqueda híbrida BM25 + densa, reranker y evaluación con datos latinoamericanos reales.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-apps" href="guias/agentes-mcp.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-plug-connected" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Agentes con tool calling y MCP <span class="card-badge badge-apps">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Servir un modelo propio con el tool parser correcto, exponer herramientas vía MCP, orquestar el agente y evaluarlo con seguridad.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-apps" href="guias/bert.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-topology-star-3" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Encoders para es/pt <span class="card-badge badge-apps">Core</span></div>
-        <div class="card-desc">De BETO y BERTimbau a mmBERT y ModernBERT: clasificación, NER e inferencia batch con las APIs actuales de transformers.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  <!-- Interpretabilidad -->
-  <section class="hub-section">
-  <div class="section-label">Interpretabilidad</div>
-  <div class="grid grid-2">
-    <a class="card c-interp" href="guias/interpretabilidad-practica.html" data-level="core">
-      <div class="card-icon"><i class="ti ti-microscope" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Interpretabilidad práctica <span class="card-badge badge-interp">Core</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Logit lens, activation patching y steering vectors sobre un modelo multilingüe abierto, con prompts en español y portugués.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-interp" href="guias/idioma-latente-es-pt.html" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-language" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">¿En qué idioma piensa el modelo? <span class="card-badge badge-interp">Avanzado</span> <span class="card-new">Nuevo</span></div>
-        <div class="card-desc">Experimento es/pt: idioma latente por capa, neuronas de idioma y qué cambia con el continual pretraining en español.</div>
-      </div>
-      <i class="ti ti-arrow-right card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  <!-- Cursos externos -->
-  <section class="hub-section">
-  <div class="section-label">Cursos y recursos externos</div>
-  <div class="grid grid-2">
-    <a class="card c-curso" href="https://cs336.stanford.edu/" target="_blank" rel="noopener" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-school" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Stanford CS336: Language Modeling from Scratch <span class="card-badge badge-curso">Avanzado</span></div>
-        <div class="card-desc">Curso universitario sobre construir LLMs desde cero: tokenizadores, Transformer, pretraining, alineamiento e inferencia eficiente, con assignments en código.</div>
-      </div>
-      <i class="ti ti-external-link card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-curso" href="https://huggingface.co/learn/llm-course/en/chapter1/1" target="_blank" rel="noopener" data-level="basic">
-      <div class="card-icon"><i class="ti ti-book-2" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">Hugging Face LLM Course <span class="card-badge badge-curso">Básico</span></div>
-        <div class="card-desc">Curso práctico del ecosistema Hugging Face: transformers, fine-tuning, datasets y deployment. Buen punto de entrada al stack del proyecto.</div>
-      </div>
-      <i class="ti ti-external-link card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-curso" href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook" target="_blank" rel="noopener" data-level="core">
-      <div class="card-icon"><i class="ti ti-notebook" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">The Smol Training Playbook <span class="card-badge badge-curso">Core</span></div>
-        <div class="card-desc">Hugging Face cuenta de punta a punta cómo entrenó SmolLM3: decisiones de arquitectura, datos, ablaciones, infraestructura y post-training.</div>
-      </div>
-      <i class="ti ti-external-link card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-curso" href="https://huggingface.co/spaces/nanotron/ultrascale-playbook" target="_blank" rel="noopener" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-cpu" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">The Ultra-Scale Playbook <span class="card-badge badge-curso">Avanzado</span></div>
-        <div class="card-desc">Entrenar LLMs en clusters de GPUs: data, tensor, pipeline, context y expert parallelism, ZeRO y overlap de comunicación, con miles de experimentos medidos.</div>
-      </div>
-      <i class="ti ti-external-link card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-curso" href="https://jax-ml.github.io/scaling-book/" target="_blank" rel="noopener" data-level="advanced">
-      <div class="card-icon"><i class="ti ti-math-function" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">How To Scale Your Model <span class="card-badge badge-curso">Avanzado</span></div>
-        <div class="card-desc">Libro de Google DeepMind sobre rooflines, sharding y costo de entrenar e inferir Transformers en TPUs y GPUs.</div>
-      </div>
-      <i class="ti ti-external-link card-arrow" aria-hidden="true"></i>
-    </a>
-    <a class="card c-curso" href="https://github.com/rasbt/LLMs-from-scratch" target="_blank" rel="noopener" data-level="basic">
-      <div class="card-icon"><i class="ti ti-code" aria-hidden="true"></i></div>
-      <div class="card-content">
-        <div class="card-title">LLMs from Scratch (Raschka) <span class="card-badge badge-curso">Básico</span></div>
-        <div class="card-desc">Código y notebooks para construir, preentrenar y ajustar un LLM tipo GPT paso a paso en PyTorch.</div>
-      </div>
-      <i class="ti ti-external-link card-arrow" aria-hidden="true"></i>
-    </a>
-  </div>
-  </section>
-
-  </div>
-
-  <div class="no-results" id="no-results" hidden>
-    <i class="ti ti-search-off" aria-hidden="true"></i>
-    No hay guías para esa búsqueda. Prueba en el <a href="latamgpt-roadmap.html#completo">roadmap completo</a>.
-  </div>
 
 </main>
 
-<footer>
-  <div class="footer-made">
-    Creado por Gonzalo Fuentes
-    <div class="social-links">
-      <a class="social-link" href="https://github.com/GonzaloFuentes1" target="_blank" rel="noopener" aria-label="GitHub de Gonzalo Fuentes">
-        <i class="ti ti-brand-github" aria-hidden="true"></i> GitHub
-      </a>
-      <a class="social-link" href="https://www.linkedin.com/in/gonzalo-fuentes-olivares-850bb12a7/" target="_blank" rel="noopener" aria-label="LinkedIn de Gonzalo Fuentes">
-        <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
-      </a>
-      <a class="social-link" href="https://huggingface.co/GonzaloFuentes1" target="_blank" rel="noopener" aria-label="Hugging Face de Gonzalo Fuentes">
-        <span class="emoji" aria-hidden="true">🤗</span> Hugging Face
-      </a>
-    </div>
+<footer class="site-footer">
+  <div class="franja" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <span>Hecho por Gonzalo Fuentes para LatamGPT · CENIA · Actualizado diciembre 2026</span>
+    <span class="footer-links">
+      <a href="https://github.com/GonzaloFuentes1/llm-learning-route" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/gonzalo-fuentes-olivares-850bb12a7/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://huggingface.co/GonzaloFuentes1" target="_blank" rel="noopener">Hugging Face</a>
+    </span>
   </div>
-  Construido para CENIA · LatamGPT · Actualizado octubre 2026
 </footer>
 
 <script>
-// Los números de arriba se recalculan solos leyendo latamgpt-roadmap.html,
-// así no quedan desactualizados cuando se agregan temas o papers al roadmap.
+// Las cifras de la portada se recalculan leyendo latamgpt-roadmap.html.
 (function () {
   document.querySelectorAll('[data-stat="guias"]').forEach(function (el) {
-    el.textContent = document.querySelectorAll('a.card[href^="guias/"]').length;
+    el.textContent = document.querySelectorAll('a.guide').length;
   });
-
   fetch('latamgpt-roadmap.html')
     .then(function (r) { return r.text(); })
     .then(function (html) {
-      var m = html.match(/const SECTIONS = (\[[\s\S]*?\n\]);/);
-      if (!m) return;
-      var src = m[1];
-
+      var a = html.indexOf('const SECTIONS'), b = html.indexOf('const levelLabel');
+      if (a < 0 || b < 0) return;
+      var src = html.slice(a, b);
       var areas = (src.match(/icon:"ti-[\w-]+",\s*title:"[^"]+"/g) || []).length;
       var temas = (src.match(/level:"(basic|core|advanced|sota|latam|sat)"/g) || []).length;
-      var arxivRefs = src.match(/https:\/\/arxiv\.org\/(abs|pdf|html)\/[0-9]{4}\.[0-9]{4,6}/g) || [];
-      var uniquePapers = new Set(arxivRefs.map(function (u) {
-        return u.replace(/^https:\/\/arxiv\.org\/(abs|pdf|html)\//, '');
-      }));
-      var papersFloor = Math.floor(uniquePapers.size / 10) * 10;
-
-      document.querySelectorAll('[data-stat="areas"]').forEach(function (el) { el.textContent = areas; });
-      document.querySelectorAll('[data-stat="temas"]').forEach(function (el) { el.textContent = temas; });
-      document.querySelectorAll('[data-stat="roadmap-badge"]').forEach(function (el) {
-        el.textContent = temas + ' temas · ' + papersFloor + '+ papers';
-      });
+      var refs = src.match(/https:\/\/arxiv\.org\/(abs|pdf|html)\/[0-9]{4}\.[0-9]{4,6}/g) || [];
+      var uniq = new Set(refs.map(function (u) { return u.replace(/^https:\/\/arxiv\.org\/(abs|pdf|html)\//, ''); }));
+      var set = function (k, v) { document.querySelectorAll('[data-stat="' + k + '"]').forEach(function (el) { el.textContent = v; }); };
+      set('areas', areas);
+      set('temas', temas);
+      set('papers', Math.floor(uniq.size / 100) * 100 + '+');
     })
-    .catch(function () {
-      // Si el fetch falla (ej. abierto como file:// sin servidor), quedan los números estáticos del HTML.
-    });
+    .catch(function () { /* sin servidor (file://) quedan las cifras estáticas */ });
 })();
 
 // Buscador y filtro por nivel de las guías.
@@ -1013,15 +594,13 @@
   var filters = document.getElementById('level-filters');
   var count = document.getElementById('result-count');
   var noResults = document.getElementById('no-results');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('#guides-root a.card'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#guides-root a.guide'));
   var level = 'all';
-
   // Normaliza tildes para que "evaluacion" encuentre "Evaluación".
-  function norm(s) {
-    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  }
-  cards.forEach(function (c) { c.dataset.text = norm(c.textContent + ' ' + c.getAttribute('href')); });
-
+  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  cards.forEach(function (c) {
+    c.dataset.text = norm(c.textContent + ' ' + c.getAttribute('href') + ' ' + c.closest('.area').querySelector('.area-title').textContent);
+  });
   function apply() {
     var q = norm(input.value.trim());
     var terms = q ? q.split(/\s+/) : [];
@@ -1032,18 +611,17 @@
       c.hidden = !show;
       if (show) visible++;
     });
-    document.querySelectorAll('#guides-root .hub-section').forEach(function (sec) {
-      sec.hidden = !sec.querySelector('a.card:not([hidden])');
+    document.querySelectorAll('#guides-root .area').forEach(function (sec) {
+      sec.hidden = !sec.querySelector('a.guide:not([hidden])');
     });
     noResults.hidden = visible > 0;
-    count.textContent = (q || level !== 'all') ? visible + ' de ' + cards.length : cards.length + ' recursos';
+    count.textContent = (q || level !== 'all') ? visible + ' de ' + cards.length : cards.length + ' guías';
   }
-
   input.addEventListener('input', apply);
   filters.addEventListener('click', function (e) {
-    var btn = e.target.closest('.filter-btn');
+    var btn = e.target.closest('.chip');
     if (!btn) return;
-    filters.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+    filters.querySelectorAll('.chip').forEach(function (b) { b.classList.remove('active'); });
     btn.classList.add('active');
     level = btn.dataset.level;
     apply();
