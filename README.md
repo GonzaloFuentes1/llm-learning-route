@@ -14,6 +14,7 @@ Ruta de aprendizaje de LLMs, de fundamentos a SOTA 2026, y guías prácticas con
 | [Roadmap completo](latamgpt-roadmap.html#completo) | Temas por área, cada uno con su idea principal y sus papers; búsqueda y filtros por nivel |
 | [Referentes](latamgpt-roadmap.html#referentes) | Modelos por laboratorio y proyectos regionales como LatamGPT |
 | [Guías prácticas](index.html#guias) | 44 guías con código copiable y referencias verificadas |
+| Lectura y agente | Lectura en voz alta es/pt con la Web Speech API, agente **Índice** (tour en pantalla + preguntas básicas) y **Guía rápida en PDF** (es/pt) |
 
 ### Guías por área
 
@@ -29,12 +30,19 @@ Ruta de aprendizaje de LLMs, de fundamentos a SOTA 2026, y guías prácticas con
 | Aplicaciones | [RAG en español](guias/rag-espanol.html), [Agentes con MCP](guias/agentes-mcp.html), [Encoders es/pt](guias/bert.html) |
 | Interpretabilidad | [Interpretabilidad práctica](guias/interpretabilidad-practica.html), [Idioma latente es/pt](guias/idioma-latente-es-pt.html) |
 
+## Guía rápida en PDF
+
+- Descargas: [`downloads/latamgpt-quickstart-v1.0-es.pdf`](downloads/latamgpt-quickstart-v1.0-es.pdf) y [`downloads/latamgpt-quickstart-v1.0-pt.pdf`](downloads/latamgpt-quickstart-v1.0-pt.pdf).
+- Fuentes: `pdf/quickstart-es.html` y `pdf/quickstart-pt.html`.
+- Compilación local: `npm ci && npx playwright install chromium && npm run build:quickstart -- --lang es` (o `--lang pt`). El script `scripts/build-quickstart.mjs` toma capturas del sitio actual con Playwright y genera el PDF con Chromium.
+- GitHub Actions (`.github/workflows/build-quickstart.yml`) regenera y publica ambos PDFs en cada cambio que afecte al sitio. Las capturas van a `pdf/build/` (ignorado por git).
+
 ## Cómo contribuir
 
 HTML estático, sin build. Rama nueva, commits en [Conventional Commits](https://www.conventionalcommits.org/es/) y PR.
 
 - **Estilo:** guía de marca LatamGPT 2.0. Colores, tipografías (Sora y Public Sans), logo y componentes comunes están en [`assets/brand.css`](assets/brand.css). Texto breve: una idea por tarjeta.
-- **Guía nueva:** copia una guía existente (incluye `assets/brand.css`, el encabezado y el pie comunes y una sección final de **Referencias**) y agrégala en `index.html` con su `data-level` (`basic`, `core` o `advanced`) y una descripción de una línea.
+- **Guía nueva:** copia una guía existente (incluye `assets/brand.css`, el encabezado y el pie comunes, una sección final de **Referencias** y al final del `<body>` los scripts compartidos `assets/tts.js`, `assets/agent-data.js` y `assets/agent.js`) y agrégala en `index.html` con su `data-level` (`basic`, `core` o `advanced`) y una descripción de una línea.
 - **Tema nuevo:** agrega un item al array `SECTIONS` de `latamgpt-roadmap.html` con `level`, `title`, `sum` (la idea principal, máximo 120 caracteres), `desc`, `tags`, `papers` y `res`. Los contadores se calculan solos.
 - **Referentes:** el array `LABS` agrupa modelos por laboratorio y por proyecto regional, con el mismo formato de tarjeta.
 - **Ruta recomendada:** el array `ROUTE` referencia tarjetas por su `title` exacto. Si renombras una, actualiza su `ref`.

@@ -1,0 +1,63 @@
+name: Build Quickstart PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'latamgpt-roadmap.html'
+      - 'guias/**'
+      - 'assets/**'
+      - 'pdf/**'
+      - 'scripts/build-quickstart.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/build-quickstart.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-quickstart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build Quickstart PDFs (Spanish and Portuguese)
+        run: |
+          npm run build:quickstart -- --lang es
+          npm run build:quickstart -- --lang pt
+
+      - name: Commit updated PDFs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/latamgpt-quickstart-v1.0-es.pdf downloads/latamgpt-quickstart-v1.0-pt.pdf
+          if git diff --cached --quiet; then
+            echo "Quickstart PDFs unchanged"
+          else
+            git commit -m "docs: regenerate Quickstart PDFs [skip ci]"
+            git push
+          fi
+
+      - name: Upload PDF artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: latamgpt-quickstart-v1.0
+          path: |
+            downloads/latamgpt-quickstart-v1.0-es.pdf
+            downloads/latamgpt-quickstart-v1.0-pt.pdf
