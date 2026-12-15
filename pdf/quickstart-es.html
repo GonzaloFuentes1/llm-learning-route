@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>LatamGPT Engineering Hub — Guía rápida</title>
+<meta name="author" content="LatamGPT · CENIA">
+<meta name="description" content="Guía rápida del LatamGPT Engineering Hub: qué hay en el sitio, cómo usar la ruta, el roadmap, las guías, la lectura en voz alta y el agente Índice, y cómo contribuir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sora:wght@600;700;800&display=swap">
+<style>
+  :root {
+    --magenta: #CC1E63;
+    --azul: #1E3A5F;
+    --turquesa: #278D92;
+    --crema: #F4E8D8;
+    --terracota: #C0603A;
+    --ocre: #E0A458;
+    --verde: #5E7C6B;
+    --cafe: #7A5C46;
+    --page: #F4E8D8;
+    --surface: #FBF6EE;
+    --surface2: #EFE2CF;
+    --ink: #1E3A5F;
+    --ink2: #46566B;
+    --ink3: #6E6152;
+    --line: rgba(30, 58, 95, 0.16);
+    --line2: rgba(30, 58, 95, 0.30);
+    --brand-ink: #B0185A;
+    --link: #1C6B70;
+    --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "SF Mono", Consolas, "Fira Code", monospace;
+  }
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: var(--link); text-decoration: none; }
+  strong { color: var(--ink); }
+  code {
+    font-family: var(--font-mono); font-size: 0.86em;
+    background: rgba(30, 58, 95, 0.08); color: var(--ink);
+    padding: 1px 4px; border-radius: 4px;
+  }
+  .sheet {
+    width: 8.5in; height: 11in;
+    padding: 0.46in 0.62in 0.4in;
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    overflow: hidden;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .sheet-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding-bottom: 8px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--line2);
+    font-size: 7.8pt; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink3); flex-shrink: 0;
+  }
+  .sheet-head .brandline { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--ink2); }
+  .sheet-head .brandline img { width: 13px; height: 17px; display: block; }
+  .sheet-head .section-name { font-weight: 700; color: var(--brand-ink); }
+  .sheet-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+  .sheet-foot {
+    flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding-top: 8px; margin-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 7.4pt; color: var(--ink3);
+  }
+  .sheet-foot .pagenum { font-weight: 700; color: var(--ink2); white-space: nowrap; }
+  .kicker {
+    font-size: 7.8pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--brand-ink);
+  }
+  h1 {
+    font-family: var(--font-display); font-size: 24pt; font-weight: 800;
+    line-height: 1.08; letter-spacing: -0.02em; color: var(--ink);
+  }
+  h2 {
+    font-family: var(--font-display); font-size: 12.5pt; font-weight: 700;
+    line-height: 1.2; color: var(--ink); margin-top: 4px;
+  }
+  h3 {
+    font-family: var(--font-display); font-size: 9.6pt; font-weight: 700;
+    line-height: 1.25; color: var(--ink);
+  }
+  p { font-size: 9.1pt; line-height: 1.45; color: var(--ink2); }
+  .lead { font-size: 10.1pt; line-height: 1.45; color: var(--ink2); max-width: 6.9in; }
+  .small { font-size: 8pt; line-height: 1.4; color: var(--ink3); }
+  .caption { font-size: 7.4pt; color: var(--ink3); line-height: 1.35; }
+  .card {
+    background: var(--surface2);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+  .card p { margin-top: 3px; font-size: 8.1pt; line-height: 1.38; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .callout {
+    background: rgba(39, 141, 146, 0.09);
+    border-left: 3px solid var(--turquesa);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 11px;
+    font-size: 8.4pt; line-height: 1.4; color: var(--ink2);
+  }
+  .callout strong { color: var(--ink); }
+  .warn {
+    background: rgba(224, 164, 88, 0.16);
+    border-left: 3px solid var(--ocre);
+    border-radius: 0 8px 8px 0;
+    padding: 8px 11px;
+    font-size: 8.4pt; line-height: 1.4; color: var(--ink2);
+  }
+  .rombo { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .rombo i { width: 6px; height: 6px; transform: rotate(45deg); display: block; border-radius: 1px; }
+  .rombo i:nth-child(1) { background: var(--terracota); }
+  .rombo i:nth-child(2) { background: var(--turquesa); }
+  .rombo i:nth-child(3) { background: var(--magenta); }
+  .rombo i:nth-child(4) { background: var(--ocre); }
+  .franja {
+    height: 5px;
+    background: linear-gradient(90deg,
+      var(--magenta) 0 23%, var(--terracota) 23% 41%, var(--ocre) 41% 57%,
+      var(--turquesa) 57% 79%, var(--azul) 79% 100%);
+  }
+  .shot {
+    display: block; width: 100%; border-radius: 9px;
+    border: 1px solid var(--line2);
+    box-shadow: 0 4px 14px rgba(18, 37, 61, 0.10);
+    background: var(--crema);
+  }
+  .shot-crop { object-fit: cover; object-position: top center; }
+  .figure { display: flex; flex-direction: column; gap: 4px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 7.2pt; font-weight: 700; letter-spacing: 0.02em;
+    padding: 2px 7px; border-radius: 99px;
+    background: rgba(39, 141, 146, 0.14); color: var(--link);
+    white-space: nowrap;
+  }
+  .badge.basic { background: #E3EBE5; color: #3F5A4B; }
+  .badge.core { background: #DCEEEE; color: #1C6B70; }
+  .badge.adv { background: #DFE5EE; color: #1E3A5F; }
+  .num {
+    display: inline-grid; place-items: center;
+    width: 20px; height: 20px; border-radius: 6px;
+    background: var(--azul); color: var(--crema);
+    font-family: var(--font-display); font-weight: 800; font-size: 8.5pt;
+    flex-shrink: 0;
+  }
+  .num.first { background: var(--brand-ink); color: #FBF6EE; }
+  .stage-list { display: flex; flex-direction: column; gap: 5px; }
+  .stage {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface2);
+  }
+  .stage h3 { font-size: 9pt; }
+  .stage p { font-size: 7.9pt; line-height: 1.34; margin-top: 1px; }
+  .stage .dur { margin-left: auto; font-size: 7.2pt; color: var(--ink3); font-weight: 600; white-space: nowrap; padding-top: 1px; }
+  .stage .guides { margin-top: 2px; font-size: 7.4pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.4pt; }
+  th {
+    text-align: left; font-size: 7.4pt; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--ink3); padding: 5px 8px; border-bottom: 1px solid var(--line2);
+  }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--ink2); vertical-align: top; line-height: 1.35; }
+  td:first-child { color: var(--ink); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  ul.clean li {
+    position: relative; padding-left: 13px;
+    font-size: 8.6pt; line-height: 1.4; color: var(--ink2);
+  }
+  ul.clean li::before {
+    content: ""; position: absolute; left: 2px; top: 0.48em;
+    width: 5px; height: 5px; transform: rotate(45deg);
+    background: var(--turquesa); border-radius: 1px;
+  }
+  ol.steps { list-style: none; display: flex; flex-direction: column; gap: 6px; counter-reset: step; }
+  ol.steps li {
+    position: relative; padding-left: 26px; counter-increment: step;
+    font-size: 8.5pt; line-height: 1.4; color: var(--ink2);
+  }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: 1px;
+    width: 17px; height: 17px; border-radius: 5px;
+    display: grid; place-items: center;
+    background: var(--azul); color: var(--crema);
+    font-family: var(--font-display); font-size: 7.8pt; font-weight: 800;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+  .two-col.wide-left { grid-template-columns: 1.15fr 0.85fr; }
+  .two-col.wide-right { grid-template-columns: 0.85fr 1.15fr; }
+
+  /* Portada */
+  .cover {
+    background: var(--page);
+    padding: 0.55in 0.62in 0.5in;
+    display: flex; flex-direction: column;
+  }
+  .cover .franja { margin: -0.55in -0.62in 0 0; width: calc(100% + 1.24in); }
+  .cover-top {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 20px;
+  }
+  .cover-brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+  .cover-brand img { width: 28px; height: 36px; }
+  .cover-brand .word { font-family: var(--font-display); font-weight: 800; font-size: 18pt; letter-spacing: 0.01em; color: var(--ink); }
+  .cover-brand .sub {
+    font-size: 7.6pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--link); padding-left: 9px; border-left: 1px solid var(--line2);
+  }
+  .cover-main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 0 8px; }
+  .cover-main .kicker { font-size: 9pt; margin-bottom: 10px; }
+  .cover-main h1 { font-size: 43pt; line-height: 1.02; max-width: 6.8in; }
+  .cover-main h1 span { color: var(--link); }
+  .cover-main .subtitle {
+    font-size: 14pt; line-height: 1.35; color: var(--ink2);
+    margin-top: 14px; max-width: 5.9in; font-weight: 400;
+  }
+  .cover-main .meta {
+    margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .cover-main .meta span {
+    font-size: 8pt; font-weight: 600; color: var(--ink2);
+    padding: 5px 10px; border-radius: 99px;
+    background: var(--surface); border: 1px solid var(--line2);
+  }
+  .cover-bottom {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+    padding-top: 14px; border-top: 1px solid var(--line2);
+  }
+  .cover-bottom p { font-size: 8.6pt; line-height: 1.5; color: var(--ink2); }
+  .cover-bottom .url { font-weight: 700; color: var(--link); margin-top: 3px; }
+  .cover-art {
+    width: 2.55in; height: 2.5in; flex-shrink: 0;
+    border-radius: 16px; overflow: hidden; border: 1px solid var(--line2);
+    background: #F4E8D8;
+  }
+  .cover-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .toc-mini { margin-top: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+  .toc-mini + .toc-mini { margin-top: 0; }
+  .toc-mini div { font-size: 7.8pt; color: var(--ink2); }
+  .toc-mini b { font-weight: 700; color: var(--ink); }
+
+  /* Tabla de atajos */
+  .shortcuts td:first-child { width: 1.95in; }
+  .shortcuts td:last-child { width: 2.05in; font-size: 7.6pt; color: var(--ink3); }
+  .track {
+    border: 1px solid var(--line); border-radius: 9px;
+    background: var(--surface2); padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .track .track-head { display: flex; align-items: center; gap: 7px; }
+  .track .tag {
+    font-size: 6.9pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--brand-ink); background: rgba(204, 30, 99, 0.10);
+    padding: 2px 6px; border-radius: 99px; margin-left: auto; white-space: nowrap;
+  }
+  .track ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+  .track li { font-size: 8pt; line-height: 1.35; color: var(--ink2); padding-left: 11px; position: relative; }
+  .track li::before { content: "→"; position: absolute; left: 0; color: var(--turquesa); font-weight: 700; }
+  .checklist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .checklist .item {
+    display: flex; gap: 7px; align-items: flex-start;
+    font-size: 8.2pt; line-height: 1.38; color: var(--ink2);
+    background: var(--surface2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px;
+  }
+  .checklist .box {
+    width: 11px; height: 11px; border: 1.5px solid var(--turquesa); border-radius: 3px;
+    flex-shrink: 0; margin-top: 2px; background: #fff;
+  }
+  .codeblock {
+    font-family: var(--font-mono); font-size: 7.7pt; line-height: 1.45;
+    background: #1E3A5F; color: #F4E8D8;
+    border-radius: 8px; padding: 8px 10px; white-space: pre-wrap;
+  }
+  .codeblock .c { color: #A9C4D8; }
+  .credits {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    font-size: 8pt; line-height: 1.45; color: var(--ink2);
+  }
+  .colophon {
+    margin-top: auto;
+    background: var(--surface2); border: 1px solid var(--line); border-radius: 9px;
+    padding: 10px 12px; font-size: 7.8pt; line-height: 1.45; color: var(--ink2);
+  }
+</style>
+</head>
+<body>
+
+<!-- ── 1. Portada ─────────────────────────────────────────────────────── -->
+<section class="sheet cover">
+  <div class="franja"></div>
+  <div class="cover-top">
+    <a class="cover-brand" href="https://gonzalofuentes1.github.io/llm-learning-route/">
+      <img src="../assets/logo-symbol.svg" alt="">
+      <span class="word">LATAMGPT</span>
+      <span class="sub">Engineering Hub</span>
+    </a>
+    <span class="badge">v1.0 · Español</span>
+  </div>
+  <div class="cover-main">
+    <div class="kicker">Guía rápida · Learning route &amp; práctico</div>
+    <h1>Aprende a construir LLMs, <span>de fundamentos a SOTA 2026</span></h1>
+    <p class="subtitle">Qué hay en el sitio, cómo usar la ruta de 7 etapas, el roadmap enlazado a papers y las 44 guías prácticas con código. Incluye lectura en voz alta, agente Índice y cómo contribuir.</p>
+    <div class="meta">
+      <span>Ruta en 7 etapas</span>
+      <span>300+ temas · 900+ papers</span>
+      <span>44 guías con código</span>
+      <span>Foco es/pt</span>
+    </div>
+    <div class="toc-mini">
+      <div><b>2</b> · El sitio en un vistazo</div>
+      <div><b>6</b> · Leer, escuchar y preguntar</div>
+      <div><b>3</b> · La ruta en 7 etapas</div>
+      <div><b>7</b> · Rutas de estudio sugeridas</div>
+      <div><b>4</b> · Cómo usar el Roadmap</div>
+      <div><b>8</b> · Contribuir y colofón</div>
+      <div><b>5</b> · Cómo usar las guías</div>
+      <div>Compilada: {{BUILD_DATE}}</div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div>
+      <p><strong>LatamGPT Engineering Hub</strong><br>Una iniciativa abierta del equipo LatamGPT · CENIA.</p>
+      <p class="url">gonzalofuentes1.github.io/llm-learning-route</p>
+    </div>
+    <div class="cover-art">
+      <img src="../assets/armadillo.jpg" alt="Armadillo de LatamGPT con caparazón de banderas latinoamericanas">
+    </div>
+  </div>
+</section>
+
+<!-- ── 2. El sitio en un vistazo ──────────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · El sitio en un vistazo</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Empieza aquí</div>
+      <h1>El sitio en un vistazo</h1>
+    </div>
+    <p class="lead">LatamGPT Engineering Hub reúne una ruta de aprendizaje de LLMs, un roadmap de más de 300 temas enlazados a papers de arXiv y 44 guías prácticas con código copiable y referencias verificadas, con foco en español y portugués.</p>
+
+    <div class="figure">
+      <img class="shot shot-crop" src="build/01-hub.png" alt="Captura de la portada del hub" style="height: 4.05in;">
+      <div class="caption">Portada del hub: ruta en 7 etapas, referentes, buscador de guías y controles de lectura en el encabezado.</div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <h3>Ruta recomendada <span class="badge">7 etapas</span></h3>
+        <p>El pipeline completo de un LLM, de fundamentos a deployment, con temas mínimos y una guía para practicar cada etapa.</p>
+      </div>
+      <div class="card">
+        <h3>Roadmap completo <span class="badge">300+ temas</span></h3>
+        <p>Temas por área con idea principal, nivel, descripción ampliada, papers de arXiv y recursos para profundizar.</p>
+      </div>
+      <div class="card">
+        <h3>Referentes <span class="badge">Labs + regionales</span></h3>
+        <p>Modelos por laboratorio y proyectos regionales como LatamGPT, Sabiá, Salamandra, EuroLLM y más.</p>
+      </div>
+      <div class="card">
+        <h3>Guías prácticas <span class="badge">44 guías</span></h3>
+        <p>Código para copiar y referencias por área: datos, pretraining, post-training, seguridad, evaluación, inferencia e interpretabilidad.</p>
+      </div>
+    </div>
+
+    <table class="shortcuts">
+      <tr><th>Si quieres…</th><th>Ve a…</th><th>Atajo</th></tr>
+      <tr>
+        <td>Empezar con un orden claro</td>
+        <td><strong>Ruta recomendada</strong> en el roadmap: 7 etapas con duración estimada y guías.</td>
+        <td>latamgpt-roadmap.html#ruta</td>
+      </tr>
+      <tr>
+        <td>Buscar un tema o un paper</td>
+        <td><strong>Roadmap completo</strong>: búsqueda, filtros por nivel y tarjetas desplegables.</td>
+        <td>latamgpt-roadmap.html#completo</td>
+      </tr>
+      <tr>
+        <td>Practicar con código</td>
+        <td><strong>Guías prácticas</strong>: filtra por Básico, Core o Avanzado.</td>
+        <td>index.html#guias</td>
+      </tr>
+      <tr>
+        <td>Escuchar o pedir orientación</td>
+        <td>Botones de voz en el encabezado y el agente <strong>Índice</strong> abajo a la derecha.</td>
+        <td>index.html · Índice</td>
+      </tr>
+    </table>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">2 / 8</span>
+  </footer>
+</section>
+
+<!-- ── 3. La ruta en 7 etapas ─────────────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · La ruta en 7 etapas</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Ruta recomendada</div>
+      <h1>La ruta en 7 etapas</h1>
+    </div>
+    <p class="lead">Un recorrido estimado de 7–8 semanas. Cada etapa te dice por qué importa, los temas mínimos con sus papers y las guías con las que practicar. En el sitio, cada bloque enlaza directo a sus tarjetas del roadmap.</p>
+
+    <div class="stage-list">
+      <div class="stage">
+        <span class="num first">1</span>
+        <div><h3>Fundamentos de deep learning</h3>
+          <p>Gradientes, backpropagation, loss, AdamW, conexiones residuales y precisión numérica (FP32/BF16/FP8).</p>
+        </div>
+        <span class="dur">~1 semana</span>
+      </div>
+      <div class="stage">
+        <span class="num">2</span>
+        <div><h3>Transformer y LLMs</h3>
+          <p>Decoder causal, tokenización, GQA, MoE, RoPE y scaling laws para decidir tamaño y tokens.</p>
+          <div class="guides"><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/llm-desde-cero.html">Guía: Un LLM moderno desde cero</a></div>
+        </div>
+        <span class="dur">~1 semana</span>
+      </div>
+      <div class="stage">
+        <span class="num">3</span>
+        <div><h3>Datos</h3>
+          <p>Fuentes, deduplicación, filtrado de calidad y toxicidad, JQL multilingüe y retos específicos para Latam.</p>
+          <div class="guides"><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/filtrado.html">Filtrado de calidad</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/fineweb-edu.html">FineWeb-Edu</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/jql-filtrado-multilingue.html">JQL multilingüe</a></div>
+        </div>
+        <span class="dur">~1–2 semanas</span>
+      </div>
+      <div class="stage">
+        <span class="num">4</span>
+        <div><h3>Pretraining</h3>
+          <p>Hardware y VRAM, MFU/roofline, paralelismo (DP/TP/PP), FSDP2 y DTensor, continual pretraining es/pt.</p>
+          <div class="guides"><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/entrenamiento.html">Código de entrenamiento</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/fsdp2-torchtitan.html">FSDP2 y torchtitan</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/continual-pretraining.html">Continual pretraining</a></div>
+        </div>
+        <span class="dur">~1 semana</span>
+      </div>
+      <div class="stage">
+        <span class="num">5</span>
+        <div><h3>Post-training</h3>
+          <p>SFT, LoRA/QLoRA, DPO, GRPO, destilación de razonamiento, on-policy distillation y model merging.</p>
+          <div class="guides"><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/lora-finetuning.html">LoRA y QLoRA</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/dpo-alignment.html">DPO</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/grpo-rl.html">GRPO</a></div>
+        </div>
+        <span class="dur">~1–2 semanas</span>
+      </div>
+      <div class="stage">
+        <span class="num">6</span>
+        <div><h3>Evaluación y seguridad</h3>
+          <p>Harnesses (lm-eval, lighteval, OLMES, Inspect), intervalos de confianza, LLM-as-a-judge, HarmBench y guardrails es/pt.</p>
+          <div class="guides"><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/evaluacion-latam.html">Evaluación es/pt</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/evaluacion-estadistica.html">Evaluación estadística</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/clasificador-toxicidad-harmbench.html">HarmBench</a></div>
+        </div>
+        <span class="dur">~1 semana</span>
+      </div>
+      <div class="stage">
+        <span class="num">7</span>
+        <div><h3>Deployment y aplicaciones</h3>
+          <p>Prefill/decode, KV cache, vLLM y SGLang, cuantización, RAG híbrido con reranking y agentes con MCP.</p>
+          <div class="guides"><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/serving-produccion.html">Serving en producción</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/rag-espanol.html">RAG en español</a> · <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/agentes-mcp.html">Agentes con MCP</a></div>
+        </div>
+        <span class="dur">~1 semana</span>
+      </div>
+    </div>
+
+    <div class="figure">
+      <img class="shot shot-crop" src="build/02-ruta.png" alt="Captura de la ruta en 7 etapas del hub" style="height: 1.45in; object-position: center;">
+      <div class="caption">La ruta en el hub. En el roadmap, cada etapa se abre con sus tarjetas, papers y guías internas.</div>
+    </div>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">3 / 8</span>
+  </footer>
+</section>
+
+<!-- ── 4. Cómo usar el Roadmap ────────────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · Roadmap</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Cómo usar</div>
+      <h1>El Roadmap completo</h1>
+    </div>
+    <p class="lead">Más de 300 temas, cada uno con una idea principal de una línea, una descripción ampliada, etiquetas, papers de arXiv y recursos para practicar. El roadmap tiene tres vistas y filtros por nivel.</p>
+
+    <div class="figure">
+      <img class="shot shot-crop" src="build/03-roadmap.png" alt="Captura del roadmap completo con filtros y tarjetas" style="height: 2.75in;">
+      <div class="caption">Roadmap completo: barra de vistas, búsqueda, filtros por nivel y tarjetas desplegables.</div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2>Tres vistas</h2>
+        <ul class="clean">
+          <li><strong>Ruta recomendada:</strong> las 7 etapas con su porqué, duración, temas y guías.</li>
+          <li><strong>Roadmap completo:</strong> todos los temas agrupados por área, con búsqueda y filtros.</li>
+          <li><strong>Referentes:</strong> modelos por laboratorio y proyectos regionales; cambia entre “Laboratorios” y “Proyectos regionales”.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Buscar y filtrar</h2>
+        <ul class="clean">
+          <li><strong>Búsqueda:</strong> escribe un tema, técnica o nombre de paper; siempre busca en el roadmap completo.</li>
+          <li><strong>Niveles:</strong> <span class="badge basic">Básico</span> <span class="badge core">Core</span> <span class="badge adv">Avanzado</span> <span class="badge">SOTA 2026</span> <span class="badge">LatamGPT</span></li>
+          <li><strong>Tarjetas:</strong> pulsa “+” para abrir la descripción, papers y recursos.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Tip:</strong> las tarjetas con un chip verde de código enlazan directamente a una guía interna. Si un tema te interesa, abre primero la guía para practicar y vuelve a los papers para entender el porqué.</div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3>Secciones por área</h3>
+        <p>Fundamentos de ML, modelos y arquitecturas, datos, pretraining, post-training, evaluación, seguridad, serving, agentes, multimodal e interpretabilidad. Los contadores de la portada se calculan solos desde los datos del roadmap.</p>
+      </div>
+      <div class="card">
+        <h3>Referentes</h3>
+        <p>Cada laboratorio o proyecto regional es una tarjeta con país, sitio, modelos, idea principal, papers y model cards. Útil para ubicar quién publica qué y conectar el roadmap con modelos reales.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">4 / 8</span>
+  </footer>
+</section>
+
+<!-- ── 5. Cómo usar las guías ─────────────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · Guías prácticas</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Cómo usar</div>
+      <h1>Las guías prácticas</h1>
+    </div>
+    <p class="lead">44 guías con código para copiar y referencias verificadas. En el hub puedes buscar por palabra clave y filtrar por nivel: Básico, Core y Avanzado.</p>
+
+    <div class="figure">
+      <img class="shot shot-crop" src="build/04-guia.png" alt="Captura de una guía práctica" style="height: 3.35in;">
+      <div class="caption">Página de guía: encabezado con nivel, secciones con explicación, código copiable, advertencias y referencias.</div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2>Cómo leer una guía</h2>
+        <ol class="steps">
+          <li><strong>Lee el resumen</strong> del encabezado: te dice qué vas a poder hacer al terminar.</li>
+          <li><strong>Sigue las secciones en orden:</strong> cada una combina explicación, tablas y código.</li>
+          <li><strong>Copia los bloques</strong> con el botón “Copiar” y ejecútalos en tu entorno.</li>
+          <li><strong>Revisa los avisos</strong> (tipos, advertencias) y cierra con las referencias y guías relacionadas.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Áreas disponibles</h2>
+        <ul class="clean">
+          <li><strong>Infraestructura y MLOps:</strong> cluster HPC, W&amp;B + SLURM.</li>
+          <li><strong>Datos:</strong> filtrado, FineWeb-Edu, JQL multilingüe, tokenizadores, packing, PII, datos sintéticos.</li>
+          <li><strong>Arquitectura y pretraining:</strong> LLM y MoE desde cero, scaling laws, FSDP2, continual pretraining.</li>
+          <li><strong>Post-training:</strong> LoRA/QLoRA, datasets SFT, DPO, reward models, GRPO, destilación, RL agéntico, merging.</li>
+          <li><strong>Seguridad y evaluación:</strong> HarmBench, red teaming, guardrails vLLM, evaluación es/pt, lighteval, LLM-as-a-judge.</li>
+          <li><strong>Inferencia y aplicaciones:</strong> vLLM, serving, cuantización, speculative decoding, RAG es/pt, agentes MCP, encoders, interpretabilidad.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Una guía para cada objetivo</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Entrenar mi primer modelo</h3>
+        <p><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/llm-desde-cero.html">LLM desde cero</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/entrenamiento.html">Código de entrenamiento</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/fsdp2-torchtitan.html">FSDP2 y torchtitan</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Adaptar un modelo</h3>
+        <p><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/lora-finetuning.html">LoRA/QLoRA</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/sft-dataset.html">Datasets SFT</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/dpo-alignment.html">DPO</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/grpo-rl.html">GRPO</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Evaluar y poner en producción</h3>
+        <p><a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/evaluacion-latam.html">Evaluación es/pt</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/evaluacion-estadistica.html">Evaluación estadística</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/inferencia.html">vLLM</a> → <a href="https://gonzalofuentes1.github.io/llm-learning-route/guias/serving-produccion.html">Serving en producción</a>.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">5 / 8</span>
+  </footer>
+</section>
+
+<!-- ── 6. Leer, escuchar y preguntar ──────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · Leer, escuchar y preguntar</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Funciones del lector</div>
+      <h1>Leer, escuchar y preguntar</h1>
+    </div>
+    <p class="lead">Todas las páginas incluyen lectura en voz alta en el encabezado y el agente <strong>Índice</strong> en la esquina inferior derecha. Ambos se adaptan a español y portugués.</p>
+
+    <div class="two-col">
+      <div class="figure">
+        <img class="shot" src="build/05-tts.png" alt="Controles de lectura en voz alta" style="height: 2.85in; object-fit: contain; object-position: center; background: var(--crema);">
+        <div class="caption">Controles de lectura: escuchar, pausar, detener y ajustes de voz, velocidad e idioma.</div>
+      </div>
+      <div class="figure">
+        <img class="shot" src="build/06-agent.png" alt="Agente Índice abierto" style="height: 2.85in; object-fit: contain; object-position: center; background: var(--crema);">
+        <div class="caption">Agente Índice: tour guiado en pantalla, preguntas frecuentes con niveles de detalle y cambio ES/PT.</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h2>Lectura en voz alta (TTS)</h2>
+        <ul class="clean">
+          <li>Pulsa <strong>▶</strong> en el encabezado para escuchar la página; <strong>⏸</strong> pausa y <strong>■</strong> detiene.</li>
+          <li>Haz <strong>clic en cualquier párrafo</strong> para empezar a leer desde ahí.</li>
+          <li>En <strong>ajustes (⚙)</strong> eliges voz, velocidad (0.8×–1.5×), idioma de la interfaz y puedes probar la voz.</li>
+          <li>Se omiten bloques de código, tablas y navegación; se resalta el bloque y la frase que se está leyendo.</li>
+          <li>En Chrome/macOS la voz por defecto en español es <strong>Mónica (es-ES)</strong>, con alternativas y validación automática si una voz falla.</li>
+          <li>Funciona con la Web Speech API del navegador: no descarga audio ni necesita servidor.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Agente Índice y PDF</h2>
+        <ul class="clean">
+          <li>Pulsa el botón circular de <strong>Índice</strong> abajo a la derecha.</li>
+          <li><strong>Hazme un tour</strong>: recorre el sitio paso a paso con un anillo de foco sobre cada elemento.</li>
+          <li><strong>Preguntas frecuentes</strong>: respuestas en tres niveles (<em>Simple / Normal / A fondo</em>) con enlaces útiles.</li>
+          <li>Cambia la interfaz del agente entre <strong>ES</strong> y <strong>PT</strong>; la preferencia se guarda en el navegador.</li>
+          <li>Desde Índice también puedes iniciar la lectura en voz alta.</li>
+          <li>Esta <strong>Guía rápida en PDF</strong> se regenera automáticamente con capturas del sitio actual.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Buenas prácticas del lector</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Elige bien tu voz</h3>
+        <p>Prueba la voz con <strong>Probar voz</strong>. Si una voz suena en otro idioma o falla, el motor marca la voz como problemática y elige la siguiente disponible en español.</p>
+      </div>
+      <div class="card">
+        <h3>Escucha y sigue el texto</h3>
+        <p>El bloque activo y la frase actual se resaltan y la página hace scroll automático. Puedes pausar, cambiar velocidad o saltar a otro párrafo en cualquier momento.</p>
+      </div>
+      <div class="card">
+        <h3>Pide ayuda a Índice</h3>
+        <p>Usa <strong>Preguntas frecuentes</strong> para orientarte en la ruta, las guías, el roadmap o la contribución. El tour se puede saltar y repetir cuando quieras.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">6 / 8</span>
+  </footer>
+</section>
+
+<!-- ── 7. Rutas de estudio sugeridas ──────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · Rutas de estudio</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Ponte en marcha</div>
+      <h1>Rutas de estudio sugeridas</h1>
+    </div>
+    <p class="lead">Si no sabes por dónde entrar, elige una de estas tres rutas y usa la Ruta recomendada como columna vertebral. Todas las guías están enlazadas desde el hub y el roadmap.</p>
+
+    <div class="grid-2">
+      <div class="track">
+        <div class="track-head"><span class="num first">A</span><h3>Primeros pasos</h3><span class="tag">1–2 semanas</span></div>
+        <ul>
+          <li>Ruta etapas 1–2: fundamentos y Transformer</li>
+          <li>Guía <strong>Un LLM moderno desde cero</strong></li>
+          <li>Temas: backpropagation, AdamW, tokenización, scaling laws</li>
+          <li>Escucha una guía con los controles del encabezado</li>
+          <li>Pide a Índice un tour del sitio</li>
+        </ul>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">B</span><h3>Datos y pretraining es/pt</h3><span class="tag">3–4 semanas</span></div>
+        <ul>
+          <li>Ruta etapas 3–4: datos y pretraining</li>
+          <li>Guías: filtrado, FineWeb-Edu, JQL, tokenizadores, packing, PII y datos sintéticos</li>
+          <li>Scaling laws, continual pretraining, FSDP2 y torchtitan</li>
+          <li>Cluster HPC y MLOps con W&amp;B + SLURM</li>
+          <li>Busca en el roadmap “LatamGPT” y diseña tu mezcla es/pt</li>
+        </ul>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">C</span><h3>Post-training y serving</h3><span class="tag">3–4 semanas</span></div>
+        <ul>
+          <li>Ruta etapas 5–7</li>
+          <li>Guías: LoRA/QLoRA, datasets SFT, DPO, reward models, GRPO y destilación</li>
+          <li>Evaluación es/pt, evaluación estadística, lighteval y LLM-as-a-judge</li>
+          <li>Inferencia con vLLM, serving en producción, cuantización y speculative decoding</li>
+          <li>RAG en español, agentes con MCP y model merging</li>
+        </ul>
+      </div>
+      <div class="track">
+        <div class="track-head"><span class="num">D</span><h3>Seguridad e interpretabilidad</h3><span class="tag">2–3 semanas</span></div>
+        <ul>
+          <li>Ruta etapa 6: evaluación y seguridad</li>
+          <li>Guías: red teaming, guardrails con vLLM y clasificador HarmBench</li>
+          <li>Filtrado de toxicidad en pretraining y sesgos multilingües</li>
+          <li>Interpretabilidad práctica: logit lens, activation patching y steering</li>
+          <li>Idioma latente y neuronas de idioma en español y portugués</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Checklist de tu primera sesión</h2>
+    <div class="checklist">
+      <div class="item"><span class="box"></span><span>Lee la portada del hub y los contadores del sitio.</span></div>
+      <div class="item"><span class="box"></span><span>Recorre la ruta de 7 etapas y elige una etapa para empezar.</span></div>
+      <div class="item"><span class="box"></span><span>Abre una guía desde “Practica con” y copia tu primer bloque de código.</span></div>
+      <div class="item"><span class="box"></span><span>Prueba el buscador del roadmap con un tema que te interese.</span></div>
+      <div class="item"><span class="box"></span><span>Abre una tarjeta con “+” y revisa sus papers y recursos.</span></div>
+      <div class="item"><span class="box"></span><span>Activa la lectura en voz alta y escucha un párrafo (clic en el texto).</span></div>
+      <div class="item"><span class="box"></span><span>Abre Índice, haz el tour y prueba una respuesta en nivel “A fondo”.</span></div>
+      <div class="item"><span class="box"></span><span>Guarda el enlace del roadmap y vuelve cuando tengas dudas.</span></div>
+    </div>
+
+    <div class="callout"><strong>Consejo de estudio:</strong> alterna lectura y práctica. Por cada tema del roadmap, intenta ejecutar al menos un fragmento de la guía asociada. Si una guía no carga o una voz falla en tu navegador, avísalo en el repositorio para mejorarlo.</div>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">7 / 8</span>
+  </footer>
+</section>
+
+<!-- ── 8. Contribuir y colofón ────────────────────────────────────────── -->
+<section class="sheet">
+  <header class="sheet-head">
+    <span class="brandline"><img src="../assets/logo-symbol.svg" alt="">LatamGPT · Engineering Hub</span>
+    <span class="section-name">Guía rápida · Contribuir y colofón</span>
+  </header>
+  <div class="sheet-body">
+    <div>
+      <div class="kicker">Suma al proyecto</div>
+      <h1>Contribuir y colofón</h1>
+    </div>
+    <p class="lead">El sitio es HTML, CSS y JavaScript estático, sin paso de build para publicar. Para contribuir, trabaja en una rama, usa commits con <a href="https://www.conventionalcommits.org/es/">Conventional Commits</a> y abre un Pull Request.</p>
+
+    <div class="two-col">
+      <div>
+        <h2>Probar el sitio en local</h2>
+        <div class="codeblock"><span class="c"># desde la raíz del repositorio</span>
+python3 -m http.server 8765 --bind 127.0.0.1
+<span class="c"># abre http://127.0.0.1:8765/</span></div>
+        <p class="small" style="margin-top:6px;">También puedes usar <code>npm run preview</code>. No edites directamente archivos generados si puedes cambiar la fuente.</p>
+
+        <h2 style="margin-top:12px;">Dónde va cada cosa</h2>
+        <table>
+          <tr><td>Guía nueva</td><td>Copia una guía existente en <code>guias/</code>, incluye <code>brand.css</code>, encabezado/pie y los scripts compartidos; agrégala en <code>index.html</code> con <code>data-level</code>.</td></tr>
+          <tr><td>Tema nuevo</td><td>Agrega un ítem al array <code>SECTIONS</code> de <code>latamgpt-roadmap.html</code> (<code>level</code>, <code>title</code>, <code>sum</code>, <code>desc</code>, <code>tags</code>, <code>papers</code>, <code>res</code>).</td></tr>
+          <tr><td>Referente</td><td>Edita el array <code>LABS</code>; la ruta recomendada está en <code>ROUTE</code> y referencia tarjetas por título exacto.</td></tr>
+          <tr><td>Agente Índice</td><td>Textos y preguntas en <code>assets/agent-data.js</code>; comportamiento en <code>assets/agent.js</code>.</td></tr>
+          <tr><td>Lectura en voz alta</td><td><code>assets/tts.js</code> y estilos en <code>assets/brand.css</code>.</td></tr>
+        </table>
+      </div>
+      <div>
+        <h2>Esta guía rápida en PDF</h2>
+        <p class="small">La guía se compila en GitHub Actions en cada cambio que afecte al sitio, usando Playwright para tomar capturas de la versión más reciente del código y Chromium para generar el PDF con el diseño de marca.</p>
+        <div class="codeblock" style="margin-top:6px;"><span class="c"># regenerar localmente</span>
+npm ci
+npx playwright install chromium
+npm run build:quickstart</div>
+        <p class="small" style="margin-top:6px;">Salida: <code>downloads/latamgpt-quickstart-v1.0-es.pdf</code>. Fuente: <code>pdf/quickstart-es.html</code>. Flujo: <code>.github/workflows/build-quickstart.yml</code>.</p>
+
+        <h2 style="margin-top:12px;">Enlaces</h2>
+        <ul class="clean">
+          <li><a href="https://gonzalofuentes1.github.io/llm-learning-route/">gonzalofuentes1.github.io/llm-learning-route</a></li>
+          <li><a href="https://github.com/GonzaloFuentes1/llm-learning-route">github.com/GonzaloFuentes1/llm-learning-route</a></li>
+          <li><a href="https://huggingface.co/latam-gpt">huggingface.co/latam-gpt</a> · <a href="https://cenia.cl">CENIA</a></li>
+        </ul>
+
+        <div class="callout" style="margin-top:12px;"><strong>Idiomas:</strong> el sitio tiene foco en español y portugués. La interfaz de lectura y del agente se puede cambiar entre ES y PT; esta edición de la guía rápida está en español.</div>
+      </div>
+    </div>
+
+    <div class="credits">
+      <div>
+        <h3>Créditos</h3>
+        <p>Hecho por Gonzalo Fuentes para LatamGPT · CENIA. Contenido y referencias del sitio están en revisión continua; los papers enlazados pertenecen a sus autores.</p>
+      </div>
+      <div>
+        <h3>Revisiones</h3>
+        <p><strong>v1.0</strong> — edición inicial en español, generada el {{BUILD_DATE}} a partir del código más reciente del sitio con capturas de Playwright.</p>
+      </div>
+    </div>
+
+    <div class="colophon">
+      <strong>LatamGPT Engineering Hub · Guía rápida</strong> · v1.0 · Español · Compilada el {{BUILD_DATE}}.<br>
+      Generada automáticamente desde el repositorio con Playwright + Chromium. El PDF vive en <code>downloads/latamgpt-quickstart-v1.0-es.pdf</code> y se regenera en GitHub Actions para evitar desfases con el sitio.
+    </div>
+  </div>
+  <footer class="sheet-foot">
+    <span>LatamGPT · CENIA · Guía rápida v1.0</span>
+    <span>gonzalofuentes1.github.io/llm-learning-route</span>
+    <span class="pagenum">8 / 8</span>
+  </footer>
+</section>
+
+</body>
+</html>

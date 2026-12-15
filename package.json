@@ -1,0 +1,16 @@
+{
+  "name": "latamgpt-engineering-hub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LatamGPT Engineering Hub — sitio estático y compilación de la guía rápida en PDF",
+  "scripts": {
+    "build:quickstart": "node scripts/build-quickstart.mjs",
+    "preview": "node scripts/serve.mjs",
+    "lint:html": "html-validate index.html latamgpt-roadmap.html 'guias/*.html' 'pdf/*.html'",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "html-validate": "11.29.0",
+    "playwright": "1.66.0"
+  }
+}

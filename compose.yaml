@@ -1,0 +1,13 @@
+services:
+  site:
+    build: .
+    ports:
+      - "8765:8765"
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8765"
+
+  test:
+    build: .
+    profiles: ["test"]
+    command: ["npm", "test"]
