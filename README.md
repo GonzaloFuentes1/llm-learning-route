@@ -37,6 +37,15 @@ Ruta de aprendizaje de LLMs, de fundamentos a SOTA 2026, y guías prácticas con
 - Compilación local: `npm ci && npx playwright install chromium && npm run build:quickstart -- --lang es` (o `--lang pt`). El script `scripts/build-quickstart.mjs` toma capturas del sitio actual con Playwright y genera el PDF con Chromium.
 - GitHub Actions (`.github/workflows/build-quickstart.yml`) regenera y publica ambos PDFs en cada cambio que afecte al sitio. Las capturas van a `pdf/build/` (ignorado por git).
 
+## Pruebas y entorno
+
+- **Tests:** `npm test` (Node test runner + Playwright sobre un servidor local; no requiere red).
+- **Lint HTML:** `npm run lint:html` (valida `index.html`, roadmap, guías y fuentes de los PDF; configuración en `.htmlvalidate.json`).
+- **Previsualizar:** `npm run preview` (servidor estático en `http://127.0.0.1:8765`).
+- **Configuración del build de PDF:** `config/build.json` (idiomas, versión, rutas, viewport). Los flags `--lang` y `--version` de `npm run build:quickstart` tienen prioridad.
+- **Docker:** `docker compose up site` sirve el sitio en el puerto 8765; `docker compose run --rm test` corre la suite dentro del contenedor.
+- **CI:** `.github/workflows/ci.yml` ejecuta `npm run lint:html` y `npm test` en cada push y pull request; `build-quickstart.yml` regenera los PDF.
+
 ## Cómo contribuir
 
 HTML estático, sin build. Rama nueva, commits en [Conventional Commits](https://www.conventionalcommits.org/es/) y PR.

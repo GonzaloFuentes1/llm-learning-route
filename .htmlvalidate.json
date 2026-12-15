@@ -1,0 +1,14 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "off",
+    "prefer-tbody": "off",
+    "no-implicit-button-type": "off",
+    "no-raw-characters": "off",
+    "long-title": "off",
+    "no-trailing-whitespace": "off",
+    "no-utf8-bom": "off",
+    "aria-label-misuse": "off",
+    "wcag/h63": "off"
+  }
+}

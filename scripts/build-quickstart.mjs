@@ -21,16 +21,22 @@ function argValue(flag, fallback) {
   return fallback;
 }
 
-const LANG = argValue('--lang', 'es');
-const VERSION = argValue('--version', 'v1.0');
+const CONFIG_PATH = path.join(ROOT, 'config', 'build.json');
+const CONFIG = JSON.parse(await fs.readFile(CONFIG_PATH, 'utf8'));
+
+const LANG = argValue('--lang', CONFIG.languages[0]);
+if (!CONFIG.languages.includes(LANG)) {
+  throw new Error(`Idioma no configurado: ${LANG} (disponibles: ${CONFIG.languages.join(', ')})`);
+}
+const VERSION = argValue('--version', CONFIG.version);
 const DATE_LOCALE = LANG === 'pt' ? 'pt-BR' : 'es-CL';
 const BUILD_DATE = new Intl.DateTimeFormat(DATE_LOCALE, {
   day: 'numeric', month: 'long', year: 'numeric'
 }).format(new Date());
 
-const BUILD_DIR = path.join(ROOT, 'pdf', 'build');
-const SOURCE_HTML = path.join(ROOT, 'pdf', `quickstart-${LANG}.html`);
-const OUT_DIR = path.join(ROOT, 'downloads');
+const BUILD_DIR = path.join(ROOT, CONFIG.buildDir);
+const SOURCE_HTML = path.join(ROOT, CONFIG.sourceDir, `quickstart-${LANG}.html`);
+const OUT_DIR = path.join(ROOT, CONFIG.outputDir);
 const OUT_PDF = path.join(OUT_DIR, `latamgpt-quickstart-${VERSION}-${LANG}.pdf`);
 
 const MIME = {
@@ -49,7 +55,7 @@ const MIME = {
 };
 
 function startStaticServer() {
-  const quickstartPath = `/pdf/quickstart-${LANG}.html`;
+  const quickstartPath = `/${CONFIG.sourceDir}/quickstart-${LANG}.html`;
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, 'http://127.0.0.1');
@@ -86,7 +92,7 @@ function startStaticServer() {
   });
   return new Promise((resolve, reject) => {
     server.on('error', reject);
-    server.listen(0, '127.0.0.1', () => {
+    server.listen(0, CONFIG.host, () => {
       const { port } = server.address();
       resolve({ server, port, base: `http://127.0.0.1:${port}` });
     });
@@ -121,8 +127,8 @@ async function waitReady(page, extra = 400) {
 
 async function buildScreenshots(browser, base) {
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
-    deviceScaleFactor: 2,
+    viewport: CONFIG.viewport,
+    deviceScaleFactor: CONFIG.deviceScaleFactor,
     colorScheme: 'light',
     reducedMotion: 'reduce',
     locale: 'es-CL'
@@ -223,7 +229,7 @@ async function renderPdf(browser, base) {
   });
   const page = await context.newPage();
   page.setDefaultTimeout(30000);
-  await page.goto(`${base}/pdf/quickstart-${LANG}.html`, { waitUntil: 'networkidle' });
+  await page.goto(`${base}/${CONFIG.sourceDir}/quickstart-${LANG}.html`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
   await page.waitForFunction(() => {
     const imgs = Array.from(document.images);

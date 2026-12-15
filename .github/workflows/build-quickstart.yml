@@ -12,6 +12,7 @@ on:
       - 'scripts/build-quickstart.mjs'
       - 'package.json'
       - 'package-lock.json'
+      - 'config/build.json'
       - '.github/workflows/build-quickstart.yml'
   workflow_dispatch:
 

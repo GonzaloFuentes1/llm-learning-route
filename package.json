@@ -5,9 +5,12 @@
   "description": "LatamGPT Engineering Hub — sitio estático y compilación de la guía rápida en PDF",
   "scripts": {
     "build:quickstart": "node scripts/build-quickstart.mjs",
-    "preview": "python3 -m http.server 8765 --bind 127.0.0.1"
+    "preview": "node scripts/serve.mjs",
+    "lint:html": "html-validate index.html latamgpt-roadmap.html 'guias/*.html' 'pdf/*.html'",
+    "test": "node --test tests/"
   },
   "devDependencies": {
-    "playwright": "^1.66.0"
+    "html-validate": "11.29.0",
+    "playwright": "1.66.0"
   }
 }
